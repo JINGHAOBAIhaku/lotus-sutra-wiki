@@ -601,7 +601,10 @@ function fields14(u){
  for(let [k,r] of Object.entries(u.r))if(r&&raw5[k])a.push([k,extract5(k,r),'本機'])
  return a
 }
-const fold14=s=>s.normalize("NFD").toLowerCase().replace(/[^a-z0-9\u0f40-\u0fbc\u3041-\u30ff\u3400-\u9fff]/gu,"").replace(/[\u3400-\u9fff]/gu,c=>({'菩':'菩','譚':'谭','權':'权','権':'权','龍':'龙','達':'达','經':'经','経':'经','師':'师','華':'华','聞':'闻','衆':'众','眾':'众','證':'证','禮':'礼','傳':'传','囑':'嘱','賢':'贤','説':'说','寶':'宝','乗':'乘','歡':'欢','與':'与','隨':'随','慶':'庆','勸':'劝','臺':'台','會':'会','葉':'叶','當':'当','願':'愿','發':'发','來':'来','獨':'独','誦':'诵','供':'供','養':'养','寫':'写','書':'书','開':'开','願':'愿','發':'发','喪':'丧','體':'体','堅':'坚','隱':'隐','藥':'药','滅':'灭','難':'难','彌':'弥','懷':'怀','彈':'弹','歡':'欢','隨':'随','壞':'坏','輕':'轻','轉':'转','歸':'归','覺':'觉','辯':'辩','讀':'读','譯':'译','觀':'观','鑿':'凿','濕':'湿','禮':'礼','應':'应','鄰':'邻','聖':'圣','親':'亲','淨':'净','盡':'尽','無':'无','納':'纳','寶':'宝','經':'经','経':'经','仏':'佛','説':'说','衆':'众','爲':'为','龍':'龙','龍':'龙','達':'达','覩':'睹','獻':'献','鬘':'鬘','釈':'释','證':'证','華':'华','壽':'寿','滿':'满','爾':'尔','兩':'两','聲':'声','見':'见','請':'请','譯':'译','諸':'诸','聽':'听','隨':'随','讚':'赞','願':'愿','國':'国','師':'师','樂':'乐','變':'变','穢':'秽','發':'发','眾':'众','莊':'庄','嚴':'严','聞':'闻','身':'身','乘':'乘','轉':'转','會':'会','無':'无','處':'处','語':'语'}[c]||variants3[c]||c))
+// Match Japanese shinjitai against the Chinese headwords only in search keys.
+const searchForms26={"経":"經","乗":"乘","発":"發","薬":"藥","来":"來","宝":"寶","仏":"佛","勧":"勸","観":"觀","帰":"歸","寿":"壽","従":"從","楽":"樂","権":"權","会":"會","徳":"德","学":"學","説":"說","伝":"傳","嘱":"囑","賛":"贊","喩":"喻","随":"隨","軽":"輕","荘":"莊","厳":"嚴","覚":"覺","竜":"龍","読":"讀","訳":"譯","巻":"卷","転":"轉","写":"寫","体":"體","舎":"舍","顕":"顯","浄":"淨","蔵":"藏","釈":"釋"}
+const termKey26=s=>s.replace(/[一-鿿]/gu,c=>searchForms26[c]||c)
+const fold14=s=>termKey26(s).normalize("NFD").toLowerCase().replace(/[^a-z0-9\u0f40-\u0fbc\u3041-\u30ff\u3400-\u9fff]/gu,"").replace(/[\u3400-\u9fff]/gu,c=>({'菩':'菩','譚':'谭','權':'权','権':'权','龍':'龙','達':'达','經':'经','経':'经','師':'师','華':'华','聞':'闻','衆':'众','眾':'众','證':'证','禮':'礼','傳':'传','囑':'嘱','賢':'贤','説':'说','寶':'宝','乗':'乘','歡':'欢','與':'与','隨':'随','慶':'庆','勸':'劝','臺':'台','會':'会','葉':'叶','當':'当','願':'愿','發':'发','來':'来','獨':'独','誦':'诵','供':'供','養':'养','寫':'写','書':'书','開':'开','願':'愿','發':'发','喪':'丧','體':'体','堅':'坚','隱':'隐','藥':'药','滅':'灭','難':'难','彌':'弥','懷':'怀','彈':'弹','歡':'欢','隨':'随','壞':'坏','輕':'轻','轉':'转','歸':'归','覺':'觉','辯':'辩','讀':'读','譯':'译','觀':'观','鑿':'凿','濕':'湿','禮':'礼','應':'应','鄰':'邻','聖':'圣','親':'亲','淨':'净','盡':'尽','無':'无','納':'纳','寶':'宝','經':'经','経':'经','仏':'佛','説':'说','衆':'众','爲':'为','龍':'龙','龍':'龙','達':'达','覩':'睹','獻':'献','鬘':'鬘','釈':'释','證':'证','華':'华','壽':'寿','滿':'满','爾':'尔','兩':'两','聲':'声','見':'见','請':'请','譯':'译','諸':'诸','聽':'听','隨':'随','讚':'赞','願':'愿','國':'国','師':'师','樂':'乐','變':'变','穢':'秽','發':'发','眾':'众','莊':'庄','嚴':'严','聞':'闻','身':'身','乘':'乘','轉':'转','會':'会','無':'无','處':'处','語':'语'}[c]||variants3[c]||c))
 function snippet14(t,q){
  let pos=fold14(t).indexOf(q)
  if(pos<0)return ''
@@ -970,7 +973,7 @@ function card(rec){let [t,u,y,p,url,tag,q,area]=rec;let it=thirdSet.findIndex(v=
 const bibIntro='<h4>研究史線索</h4>望月海慧、金炳坤，片山由美協力，<i>Bibliography of the Lotus Sutra (1844–2020)</i>。<p><a href="https://www.min.ac.jp/laboratory/index.html" target="_blank" rel="noopener">研究所書目 ↗</a>　<a href="https://minobu.repo.nii.ac.jp/record/2785/files/lss%20i%201.pdf" target="_blank" rel="noopener">研究史概述 ↗</a></p>'
 function libraryPage(e){return '<small>白景皓　／　研究史</small><h1>先行研究</h1><div class="nav21"><a href="#annual">研究年表 · 2020–2026</a>'+newStudies23()+'<a href="#lineage?unit=sixth">第六輪關係圖</a><a href="#progress">八論的論證與待補課題</a><a href="#scholar">博士論文如何回應先行研究</a><a href="#contributions">從大會發表到八論</a></div><a href="#studies-fifth">第五輪 · 寶塔、譯語與護經 '+fifth12.length+' 筆 →</a>　<a href="#cross">跨地區研究雲圖 ↗</a>　<a href="#lineage">站在巨人的肩上 · 研究關係圖 →</a>　<a href="#studies-fourth">第四輪 · 提婆達多品 '+additions7.length+' 筆 →</a>　<a href="#studies-third">第三輪 22 篇 →</a>　<a href="#studies-second">第二輪 24 篇 →</a>　<a href="#studies-round">首輪選讀 →</a><p>主旨依題名、書目或摘要概述研究範圍。書目含白景皓本人研究 '+refs.filter(ownWork).length+' 筆，供比較。日本研究 '+n4('日本')+' 筆，海外合輯 '+(refs.length-n4('日本'))+' 筆。第六輪以讀誦、授記和勸持為重點。書目持續選錄，尚未窮盡研究目錄。依出版地或學位授予機構分組，同一作者可跨區。八論標籤與對讀問題由本站擬定，有 ↗ 的篇名可開啟書誌、出版資訊或相關介紹。無直接連結者保留書名或篇名。</p>'+(location.hash==='#studies-sixth'?'<p class="coll23">本輪收錄日本 38 筆，海外 6 筆。書目頁指望月海慧、金炳坤編目錄的印刷頁。部分題錄另據期刊、機構典藏、會議書誌核對。配讀包含跨品、跨時代的比較。<a href="#scholar">查看直接引述與比較閱讀的區別 →</a></p>':guide12())+'<div class="crossnav"><a href="#studies-mainland">中國大陸 · '+n4('中國大陸')+'</a><a href="#studies-taiwan">臺灣 · '+n4('臺灣')+'</a><a href="#studies-korea">韓國 · '+n4('韓國')+'</a><a href="#studies-west">歐美 · '+n4('歐美')+'</a></div><div class="toolbar" oninput="refreshBib()"><select id="area" aria-label="出版來源"><option value="jp">日本研究 · '+n4('日本')+'</option><option value="recent25">本輪增補 · '+more25.length+'</option><option value="sixth">第六輪 · 經卷、授記與傳法 '+sixth23.length+'</option><option value="fifth">第五輪 · 寶塔、譯語與護經 '+fifth12.length+'</option><option value="fourth">第四輪 · 提婆達多品 '+additions7.length+'</option><option value="third">第三輪選讀 · 22</option><option value="second">第二輪選讀 · 24</option><option value="round">首輪選讀 · 22</option><option value="world">海外合輯 · '+(refs.length-n4('日本'))+'</option><option>中國大陸</option><option>臺灣</option><option>韓國</option><option>歐美</option><option>土耳其</option><option value="all">全部地區 · '+refs.length+'</option></select><select id="axis" aria-label="理論分類"><option value="">八論全部</option>'+essays.map((v,i)=>'<option value="'+(i+1)+'" '+(e==v?'selected':'')+'>'+v.n+'</option>').join('')+'</select><select id="period" aria-label="出版年代"><option value="">全部年份</option><option value="early">2020 年及以前</option><option value="new">2021 年起</option></select><input id="term" type="search" placeholder="查作者、篇名、年份或關鍵詞" aria-label="查先行研究"></div><div id="counts" aria-live="polite"></div><div id="papers"></div><a href="#studies" onclick="scrollTo(0,0)">返回研究索引 ↑</a>'}
 const variants3={"錢": "钱", "廣": "广", "錩": "锠", "傑": "杰", "劉": "刘", "萬": "万", "寧": "宁", "曉": "晓", "趙": "赵", "張": "张", "黃": "黄", "龔": "龚", "楊": "杨", "國": "国", "靜": "静", "剛": "刚", "絲": "丝", "蘇": "苏", "蓮": "莲", "寫": "写", "隨": "随", "轉": "转", "發": "发", "與": "与", "譯": "译", "釋": "释", "圖": "图", "遺": "遗", "書": "书", "藏": "藏", "記": "记", "應": "应", "藥": "药", "護": "护", "靈": "灵", "贊": "赞", "顯": "显", "華": "华", "塔": "塔", "臺": "台", "灣": "湾", "漢": "汉", "論": "论", "讀": "读", "誦": "诵", "藝": "艺", "鳩": "鸠", "禮": "礼", "鋪": "铺", "變": "变", "體": "体", "義": "义", "養": "养", "歷": "历", "考": "考", "處": "处", "標": "标", "覺": "觉", "達": "达", "觀": "观", "響": "响", "實": "实", "賢": "贤", "門": "门", "傳": "传", "機": "机", "眾": "众", "證": "证", "龍": "龙", "攝": "摄"}
-function refreshBib(){let val=id=>document.getElementById(id).value,txt=s=>norm(s).replace(/\s/g,'').replace(/[華华]/g,'華').replace(/[經経经]/g,'經').replace(/[來来]/g,'來').replace(/[佛仏]/g,'佛').replace(/[學学]/g,'學').replace(/[傳伝传]/g,'傳').replace(/[師师]/g,'師').replace(/[體体]/g,'體').replace(/[宝寶]/g,'寶').replace(/[并並竝]/g,'並').replace(/[蔵藏]/g,'藏').replace(/[两兩]/g,'兩').replace(/[译訳譯]/g,'譯').replace(/[语語]/g,'語').replace(/[罗羅]/g,'羅').replace(/[释釋釈]/g,'釋').replace(/[並并]/g,'並').replace(/[坐座]/g,'坐').replace(/[顕顯显]/g,'顯').replace(/[刹剎]/g,'剎').replace(/[一-鿿]/g,c=>variants3[c]||c)
+function refreshBib(){let val=id=>document.getElementById(id).value,txt=s=>norm(termKey26(s)).replace(/\s/g,'').replace(/[華华]/g,'華').replace(/[經経经]/g,'經').replace(/[來来]/g,'來').replace(/[佛仏]/g,'佛').replace(/[學学]/g,'學').replace(/[傳伝传]/g,'傳').replace(/[師师]/g,'師').replace(/[體体]/g,'體').replace(/[宝寶]/g,'寶').replace(/[并並竝]/g,'並').replace(/[蔵藏]/g,'藏').replace(/[两兩]/g,'兩').replace(/[译訳譯]/g,'譯').replace(/[语語]/g,'語').replace(/[罗羅]/g,'羅').replace(/[释釋釈]/g,'釋').replace(/[並并]/g,'並').replace(/[坐座]/g,'坐').replace(/[顕顯显]/g,'顯').replace(/[刹剎]/g,'剎').replace(/[一-鿿]/g,c=>variants3[c]||c)
 let list=refs.filter(r=>(val('area')=='all'||(val('area')=='recent25'?more25.includes(r):val('area')=='sixth'?sixth23.includes(r):val('area')=='fifth'?fifth12.includes(r):val('area')=='fourth'?additions7.includes(r):val('area')=='third'?thirdSet.includes(r):val('area')=='second'?secondSet.includes(r):val('area')=='round'?firstSet.includes(r):val('area')=='jp'?r[7]=='日本':val('area')=='world'?r[7]!='日本':val('area')==r[7]))&&r[5].includes(val('axis'))&&(!val('period')||(val('period')=='early')==(r[2]<=2020))&&txt(r.slice(0,8).join(' ')+' '+gist13(r)+' '+tags7(r)+' '+lookup24(gist13(r))+' '+lookup24(r[6]||'')+' '+(ownWork(r)?'Jinghao Bai Bai Jinghao':'')).includes(txt(val('term')))).sort((a,b)=>b[2]-a[2])
 document.getElementById('counts').textContent='找到 '+list.length+' 筆　／　按出版年份由近至遠'
 document.getElementById('papers').innerHTML=list.map(card).join('')||'<p>目前沒有符合條件的書目。可改選全部地區或其他年份。</p>'}
@@ -1022,7 +1025,7 @@ const topics4=r=>[...new Set([...r[5]].map(Number).concat(lane4(r)))]
 const anchor4=r=>'#lineage?paper='+key4(r)
 const short4=r=>r[1]+' · '+r[2]
 const work4=r=>r[4]?'<a href="'+r[4]+'" target="_blank" rel="noopener">'+r[0]+' ↗</a>':r[0]
-const plain4=s=>norm(s).replace(/[竜龙]/g,'龍').replace(/达/g,'達').replace(/変/g,'變').replace(/仏/g,'佛').replace(/[经経]/g,'經').replace(/华/g,'華').replace(/\s/g,'').replace(/経/g,'經').replace(/[宝寶]/g,'寶').replace(/[并並竝]/g,'並').replace(/[蔵藏]/g,'藏').replace(/[两兩]/g,'兩').replace(/[译訳譯]/g,'譯').replace(/[语語]/g,'語').replace(/[罗羅]/g,'羅').replace(/[释釋釈]/g,'釋').replace(/[並并]/g,'並').replace(/[坐座]/g,'坐').replace(/[顕顯显]/g,'顯').replace(/[刹剎]/g,'剎').replace(/[一-鿿]/g,c=>variants3[c]||c)
+const plain4=s=>norm(termKey26(s)).replace(/[竜龙]/g,'龍').replace(/达/g,'達').replace(/変/g,'變').replace(/仏/g,'佛').replace(/[经経]/g,'經').replace(/华/g,'華').replace(/\s/g,'').replace(/経/g,'經').replace(/[宝寶]/g,'寶').replace(/[并並竝]/g,'並').replace(/[蔵藏]/g,'藏').replace(/[两兩]/g,'兩').replace(/[译訳譯]/g,'譯').replace(/[语語]/g,'語').replace(/[罗羅]/g,'羅').replace(/[释釋釈]/g,'釋').replace(/[並并]/g,'並').replace(/[坐座]/g,'坐').replace(/[顕顯显]/g,'顯').replace(/[刹剎]/g,'剎').replace(/[一-鿿]/g,c=>variants3[c]||c)
 const group4=r=>row4(r)?.type||(ownWork(r)?'本人論文':'主題對讀')
 const areas4=()=>[...new Set([...atlasAreas,...refs.map(r=>r[7])])]
 const n4=k=>refs.filter(r=>r[7]===k).length
@@ -1768,7 +1771,18 @@ if(typeof document.createTreeWalker==='function') (()=>{
  const memory=new WeakMap(),attrs=new WeakMap(),cache=new Map(),preserve=new Set([...refs.flatMap(r=>[r[0],r[3]]),...works11.flatMap(w=>[w.t,w.p])].map(x=>x.trim().replace(/\s+/g,' ')))
  const omit='script,style,code,pre,textarea,rt,[translate="no"],.txt21,.nt21,.txt8,.row23,.ref21,.quote20,.word15,.paper,.pub,.seal,.notranslate,.p5row button,.p5box details div,.part8 [lang],.read21 h2[lang="ja"],.read21 small[lang="ja"],.p5box>mark'
  let active='zh',db={},serial=0
+ // Titles are identifiers. Resolve headings before general localized phrases.
+ const jpTitles26={"序品":"序品","方便品":"方便品","譬喻品":"譬喩品","信解品":"信解品","藥草喻品":"薬草喩品","授記品":"授記品","化城喻品":"化城喩品","五百弟子受記品":"五百弟子受記品","授學無學人記品":"授学無学人記品","法師品":"法師品","見寶塔品":"見宝塔品","提婆達多品":"提婆達多品","勸持品":"勧持品","安樂行品":"安楽行品","從地涌出品":"従地涌出品","如來壽量品":"如来寿量品","分別功德品":"分別功徳品","隨喜功德品":"随喜功徳品","法師功德品":"法師功徳品","常不輕菩薩品":"常不軽菩薩品","如來神力品":"如来神力品","囑累品":"嘱累品","藥王菩薩本事品":"薬王菩薩本事品","妙音菩薩品":"妙音菩薩品","觀世音菩薩普門品":"観世音菩薩普門品","陀羅尼品":"陀羅尼品","妙莊嚴王本事品":"妙荘厳王本事品","普賢菩薩勸發品":"普賢菩薩勧発品","光瑞品":"光瑞品","善權品":"善権品","七寶塔品":"七宝塔品","藥王如來品":"薬王如来品","法供養品":"法供養品","佛乘品":"仏乗品","神力品":"神力品","普門品":"普門品","壽量品":"寿量品","梵志品":"梵志品","會三歸一偈":"会三帰一偈","藥王如來譚":"薬王如来譚","龍女傳說":"龍女伝説","正法華經":"正法華経","妙法蓮華經":"妙法蓮華経","添品妙法蓮華經":"添品妙法蓮華経","法華經":"法華経","法華論":"法華論","法華文句":"法華文句","法華玄義":"法華玄義","妙法蓮華註":"妙法蓮華註","觀音義疏":"観音義疏","首楞嚴三昧經":"首楞厳三昧経","盂蘭盆經":"盂蘭盆経","妙法祈禱秘傳書":"妙法祈禱秘傳書","法華玄贊":"法華玄賛","嘱累品":"嘱累品"}
+ const title26=x=>{
+  if(Object.hasOwn(jpTitles26,x))return jpTitles26[x]
+  const match=x.match(/^((?:[A-D]|E\d+)\s+(?:·\s+)?|[「〈『《]?)([一-鿿]+)([」〉』》]?|第[一二三四五六七八九十百\d]+|\s+§?[\d.]+)$/u)
+  if(match&&Object.hasOwn(jpTitles26,match[2]))return match[1].replace('〈','「').replace('《','『')+jpTitles26[match[2]]+match[3].replace('〉','」').replace('》','』')
+ }
  function one(x){
+  if(active==='ja'){
+   const named=title26(x)
+   if(named)return named
+  }
   if(Object.hasOwn(db,x))return db[x]
   const n=x.match(/[0-9]+/g)
   if(n){
@@ -1782,6 +1796,12 @@ if(typeof document.createTreeWalker==='function') (()=>{
   const [,left,base,right]=s.match(/^([→←↗↑↓·•.\s]*)([\s\S]*?)([→←↗↑↓·•.\s]*)$/)
   const x=base.replace(/\s+/g,' ')
   if(preserve.has(x)||preserve.has(x+' ↗'))return s
+  if(active==='ja'){
+   const named=title26(x)
+   if(named)return left+named+right
+   // Preserve headings transcribed from the dissertation, including their numbering.
+   if(/^Ph[A-E]\d?-\d{2} [一-鿿]+ §/.test(x))return left+x.replace(/^(Ph[A-E]\d?-\d{2} )([一-鿿]+)/,(_,p,t)=>p+(jpTitles26[t]||t))+right
+  }
   const id=x.match(/^(.*?)(Ph[A-E]\d?-\d{2})(.*)$/)
   if(id&&ids23.has(id[2])){
    const u=ids23.get(id[2]),topic=one(u.topic),tail=id[3].trim()
@@ -1869,7 +1889,7 @@ if(typeof document.createTreeWalker==='function') (()=>{
   if(lang!=='zh'&&!cache.has(lang)){
    try{
     box.hidden=false;box.textContent='中文 · English · 日本語 · हिन्दी …'
-    const r=await fetch('./'+lang+'.json?v=25a')
+    const r=await fetch('./'+lang+'.json?v=26a')
     if(!r.ok)throw Error(r.status)
     const data=await r.json()
     if(!data['先行研究'])throw Error('missing')
