@@ -29,10 +29,110 @@
 .notes4{font-size:14px}.notes4 summary{margin:10px 0}.a4links{display:flex;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:14px}
 @media(max-width:1000px){.route4{grid-template-columns:1fr}.route4>div:not(:last-child):after{content:"↓";top:auto;bottom:-16px;right:50%;font-size:14px}}
 @media(max-width:730px){.heat{border-spacing:2px;font-size:13px}.heat th:first-child{width:51px}.heat thead th{font-size:12px;line-height:1.3}.heat button{min-height:34px}.a4bar{grid-template-columns:1fr auto}.a4bar input{grid-column:1/-1}.atlas small{font-size:12px}.pick4 select{width:100%}}
+#sp5{border-top:3px solid #236962;padding:18px 0;margin:20px 0 36px;line-height:1.75;overflow-wrap:anywhere}
+#sp5 form,#sp5 .p5row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#sp5 :is(input,select,button){box-sizing:border-box;max-width:100%;color:#20524d;background:white;border:1px solid #b2c6bf;border-radius:6px;padding:7px 10px;font:inherit;line-height:1.4;margin:0;width:auto}
+#sp5 button,#sp5 summary{cursor:pointer}
+#sp5 button:hover,#sp5 button[type=submit]{background:#175650;color:white}
+#sp5 input[type=search]{flex:1;min-width:min(225px,100%)}
+#sp5 .p5grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:10px;margin:12px 0}
+#sp5 .p5box{background:#fff;border:1px solid #dbded6;border-radius:8px;padding:14px;min-width:0;color:#233f3b}
+#sp5 small{display:block;color:#786144;font-size:14px;letter-spacing:0}
+#sp5 .p5ink{background:#edf4ee;padding:16px;border-radius:8px;color:#173f3c;margin:14px 0}
+#sp5 img{width:100%}#sp5 details{margin:10px 0}#sp5 mark{background:#ffe6ac;color:#402b0d}
 </style>
 <header><a href="#home"><b class="seal">華</b>法華流通論</a><a href="#index">梵漢索引</a><a href="#manuscripts">原典與寫本</a><a href="#graph">圖譜</a><a href="#lineage">研究關係圖</a> <a href="#studies">先行研究</a><a href="#books">文獻</a><button id="theme" aria-label="切換明暗">◐</button></header>
 <section><nav><button class="mobile" onclick="tree.classList.toggle('open')">目錄 ☰</button><input id="search" type="search" placeholder="⌕  搜尋八論、梵語   /" aria-label="搜尋條目"><div id="results"></div><div id="tree"></div></nav><article id="main"></article><aside id="side"></aside></section><div hidden id="tip"></div>
 <script>
+const [sources5,units5,hash5,raw5,plates5]=[{"WT":"WT · 荻原／土田 1934","G":"G · 渡邊 1975 吉爾吉特","TH":"TH · 戶田 1981 中亞","D":"D · 德格藏文","R":"D · 德格羅馬字","K":"辛嶋靜志《正法華經詞典》"},[{"id":"10.P","t":"肩負經卷","q":"tathāgataṃ sa bhaiṣajyarājāṃsena pariharati ya imaṃ dharmaparyāyaṃ likhitvā pustakagataṃ kṛtvā ṃsena pariharati | aṃsena pariharati | pustagatam | parihareti","n":"KN 227.8–9 · Dutt 151 · WT 198 · TH 216a5–6。WT 兩處作 pariharati，TH 第二處作 parihareti。先比較兩次肩負的賓語。G 尚未定位。","r":{"WT":[12498,12500],"G":null,"TH":[7534,7537],"D":[3421,3421,513,775],"R":[7703,7707]}},{"id":"10.17","t":"高原鑿水・見乾土","q":"udakārthī yathā kaścit khānayet kūpa jaṅgale śuṣkaṃ ca pāṃsu paśyeta khanyamāne punaḥ punaḥ | udakārthi yathā kaścit khaneyāt kūpu jaṅgale | khaneyā kūpa jaṅgale | utkhaneta punaḥ punaḥ","n":"KN 235.11–12 · Dutt 156 · WT 204 khānayet kūpa · G 65a khaneyāt kūpu · TH 224b1–2 khaneyā kūpa。末句 WT、G 作 khanyamāne，TH 作 utkhaneta。詞典「穿掘」參《正法華經》102a14。","r":{"WT":[12757,12758],"G":[12409,12410],"TH":[7691,7693],"D":[3530,3533],"R":[7963,7966],"K":[8728,8744]}},{"id":"10.18","t":"推知水遠","q":"so dṛṣṭvā cintayet tatra dūre vāri ito bhavet idam nimittaṃ dūre syāt śuṣka pāṃsur itocchṛtaḥ","n":"WT 204 · G 65a · TH 224b。G 此處僅取殘存文字定位。","r":{"WT":[12759,12761],"G":[12411,12412],"TH":[7693,7695],"D":[3534,3537],"R":[7967,7970]}},{"id":"10.19","t":"見濕土・水近","q":"tadā tu ārdraṃ paśyeta pāṃsuṃ snigdhaṃ punaḥ punaḥ niṣṭhā tasya bhavet tatra nāsti dūre jalam iha","n":"WT 204 · G 65a · TH 224b。G 此處僅取殘存文字定位。","r":{"WT":[12762,12763],"G":[12413,12413],"TH":[7695,7697],"D":[3538,3541],"R":[7970,7972]}},{"id":"10.20","t":"未聞經者與佛智","q":"evam eva tu te dūre buddha jñānasya tādṛśaḥ aśṛṇvanta idam sūtram abhāvitvā punaḥ punaḥ","n":"WT 204 · G 65a · TH 224b。","r":{"WT":[12764,12765],"G":[12414,12416],"TH":[7697,7703],"D":[3542,3545],"R":[7972,7975]}},{"id":"10.21","t":"聞經與思惟","q":"yadā tu gambhīram idaṃ śrāvakāṇāṃ viniścayam sūtra rājaṃ śruṇiṣyanti cintayiṣyanti vā sakṛt","n":"WT 204 · G 65a · TH 224b。G 此處僅取殘存文字定位。","r":{"WT":[12767,12768],"G":[12417,12418],"TH":[7703,7704],"D":[3546,3549],"R":[7975,7979]}},{"id":"10.22","t":"接近佛智","q":"te bhonti saṃnikṛṣṭā vai buddha jñānasya paṇḍitāḥ yathaiva c ārdre pāṃsusmin āsannaṃ jalam ucyate","n":"WT 204 · G 65a · TH 224b–225a。G 此處僅取殘存文字定位。","r":{"WT":[12769,12770],"G":[12419,12419],"TH":[7704,7706],"D":[3550,3553],"R":[7980,7983]}},{"id":"10.23","t":"入室・著衣・坐座","q":"jinasya lenaṃ praviśitvā prāvaritvā mi cīvaram mam āsane niṣīditvā abhīto bhāṣi paṇḍitaḥ","n":"WT 204 · G 65a · TH 225a。","r":{"WT":[12771,12773],"G":[12420,12421],"TH":[7706,7707],"D":[3554,3557],"R":[7983,7985]}},{"id":"10.24","t":"慈・忍・空","q":"maitrī balaṃ ca layanaṃ kṣānti sauratya cīvaram śūnyatā c āsanaṃ mahyam atra sthitvā hi deśayet","n":"WT 204 · G 65a · TH 225a。G 此處僅取殘存文字定位。","r":{"WT":[12775,12776],"G":[12422,12423],"TH":[7707,7708],"D":[3558,3561],"R":[7985,7988]}},{"id":"10.25","t":"說法遇辱・憶佛","q":"loṣṭaṃ daṇḍaṃ vā tha śaktī ākrośa tarjanā tha vā bhāṣantasya bhavet tatra smaranto mama tāṃ sahet","n":"WT 204 · G 65a · TH 225a。G 此處僅取殘存文字定位。","r":{"WT":[12777,12778],"G":[12424,12424],"TH":[7708,7710],"D":[3562,3565],"R":[7988,7991]}},{"id":"17.A","t":"如所聞・隨力轉說","q":"yathā śrutaṃ yathodgṛhītaṃ yathā balam aparasya sattvasy ācakṣīta | śrutvā numodet | anumodya ca punar","n":"WT 292 · TH 至 332a · 德格 204a。分辨聞者、轉說者與下一位聽者。","r":{"WT":[16675,16683],"G":[7116,7123],"TH":[9744,9758],"D":[5121,5121,395,801],"R":[11751,11763]}},{"id":"17.B","t":"展轉隨喜・第五十人","q":"yāvat pañcāśat paraṃparayā atha khalv ajita yo sau pañcāśattamaḥ puruṣo | paraṃparā śravānumodakaḥ | pañcāśatamaḥ | paramparā","n":"WT 293 · TH 332b1–3 · 德格 204b。對照傳遞的次數與最後一位聽者的序數。","r":{"WT":[16692,16695],"G":[7123,7126],"TH":[9759,9763],"D":[5121,5121,791,1100],"R":[11763,11768]}}],{"ff064a0069d4a9a4188adbc6dade710b81e610cc800769eb20af178a274815e2":"D","5806bf9d487f5d7fd9d629050e5c46ce77a346fc2602af2b7bdd0c1a6bb22b3d":"R","63472ff30f16a898c1e62cfe10cbaee0ef753923cce9713263baf914b4e37637":"WT","8870361d6d26daf6c1a43f8d01a6274d5b0bf2b0f889dbe1deeba32135ad5664":"G","5932750f9b95e27154ff60cd63aa77d371cdb4d4524671d0fc461a061b1bb936":"TH","7232d89e4832fea40d0b1d850aaca968bba481ab13fb6780d68e48c9665818df":"K"},{},[]];
+const idx5={},el5=id=>document.getElementById('sp5'+id),safe5=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function norm5(s){return s.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0f40-\u0fbc\u3400-\u9fff]/gu,'')}
+function make5(k){
+ let starts=[],t='',loc=[],page=''
+ const re={D:/\[(\d+[ab]\d+)\]/,R:/@(\d+[AB])/,K:/^K\.(\d+\.\d+)/}[k]||/^=+ (?:PDF )?Page (\d+)/i
+ for(let line of raw5[k]){starts.push(t.length);let m=line.match(re);if(m)page=m[1];loc.push(page);t+=norm5(line)}
+ return idx5[k]={starts,t,loc}
+}
+function extract5(k,[a,b,c,d]){return raw5[k].slice(a-1,b).join(' ').slice(c,d).trim()}
+function card5(k,r){
+ let [a,b]=r,txt=extract5(k,r),p=(idx5[k]||make5(k)).loc[a-1]
+ return '<div class=p5box><b>'+sources5[k]+'</b><small>'+(['G','TH','WT'].includes(k)?'OCR · ':'')+'TXT '+a+'–'+b+(p?' ／ '+(k==='K'?'K.':k==='D'||k==='R'?'葉標記 ':'PDF ')+p:'')+'</small>'+safe5(txt)+'<details><summary>上下文</summary>'+raw5[k].slice(Math.max(0,a-3),b+2).map((s,i)=>'<div><small>'+ (Math.max(1,a-2)+i)+'</small>'+safe5(s)+'</div>').join('')+'</details></div>'
+}
+function show5(u){
+ let out='<div class=p5ink><small>SP '+u.id+' ／ '+(u.id.startsWith('10')?'法師品':'隨喜功德品 · 羅什譯第十八品')+'</small><strong>'+u.t+'</strong><p>'+u.q.split(' | ')[0]+'</p>'+u.n+'</div>'
+ let z=u.id==='10.P'?5:u.id==='10.17'?0:-1
+ if(z>=0&&plates5.length)out+='<details><summary>原刊局部 · 點開逐本核讀</summary>'+ (z?['KN 227','WT 198','Dutt 151','TH 112']:['KN 235','WT 204','Dutt 156','G 232','TH 115']).map((s,i)=>'<div>'+s+'<img loading="lazy" alt="'+s+'" src="data:image/jpeg;base64,'+plates5[i+z]+'"></div>').join('')+'</details>'
+ let cards=Object.entries(u.r).filter(([k,r])=>r&&raw5[k]).map(([k,r])=>card5(k,r))
+ return out+(cards.length?'<div class=p5grid>'+cards.join('')+'</div>':'')
+}
+function find5(k,q){
+ let {starts,t}=idx5[k]||make5(k),hits=[],i=-1
+ function line(x){let a=0,b=starts.length;while(a<b){let m=(a+b)>>1;if(starts[m]<=x)a=m+1;else b=m}return a}
+ while((i=t.indexOf(q,i+1))>=0){hits.push([line(i),line(i+q.length-1)])}
+ return hits
+}
+function fuzzy5(k,q){
+ if(!/^[a-z]{10,300}$/.test(q))return []
+ let {t,starts}=idx5[k]||make5(k),by=new Map(),grams=new Set()
+ for(let i=0;i<=q.length-4;i++)grams.add(q.slice(i,i+4))
+ for(let g of grams){
+ let j=-1,all=[]
+ while((j=t.indexOf(g,j+1))>=0&&all.length<300)all.push(j)
+ if(all.length===300)continue
+ for(let pos of all){
+ let w=Math.floor(pos/q.length)
+ for(let z of [w-1,w]){if(!by.has(z))by.set(z,new Map());by.get(z).set(g,pos)}
+ }}
+ let results=[]
+ for(let m of [...by.values()].sort((a,b)=>b.size-a.size)){
+ if(m.size<Math.max(4,grams.size*.38))break
+ let a=starts.findLastIndex(x=>x<=Math.min(...m.values()))+1,b=starts.findLastIndex(x=>x<=Math.max(...m.values())+3)+1
+ if(!results.some(([l,r])=>a<=r&&b>=l))results.push([a,b])
+ if(results.length===2)break
+ }
+ return results
+}
+function search5(id){
+ let s=el5('q').value.trim(),q=norm5(s),keys=Object.keys(raw5),found={},matched=[]
+ if(!id&&s&&q.length<2){el5('out').textContent='請輸入至少兩個有效字元。';return}
+ if(q&&!id)for(let k of keys)found[k]=find5(k,q)
+ for(let u of units5){
+ let match=id?u.id===id:!q||[u.t,u.id,...u.q.split(' | ')].some(a=>norm5(a).includes(q))||Object.entries(u.r).some(([k,r])=>r&&raw5[k]&&norm5(extract5(k,r)).includes(q))
+ if(match)matched.push(u)
+ }
+ let out=matched.length?'<small>平行段定位 · '+matched.length+' 段</small>'+matched.map(show5).join(''):'<p>未命中已編平行段。'+(keys.length?'下方列出各檔獨立命中。':'可改用短語或載入本機文本。')+'</p>'
+ if(q&&!id&&keys.length){
+ let guesses=['WT','G','TH'].filter(k=>raw5[k]&&!found[k].length).flatMap(k=>fuzzy5(k,q).map(r=>card5(k,r)))
+ if(guesses.length)out+='<details><summary>近似候選 · 待核（'+guesses.length+'）</summary>按相同的四字母片段尋找相近行文，供排查 OCR 誤字。未計入平行段。<div class=p5grid>'+guesses.join('')+'</div></details>'
+ out+='<h3>各檔全文命中</h3><small>同詞未必同段。行號以原檔為準，OCR 誤識可能漏檢。</small>'
+ for(let [k,h] of Object.entries(found))out+='<details '+(!matched.length&&h.length?'open':'')+'><summary>'+sources5[k]+' · '+h.length+' 處</summary><div class=p5grid id=sp5hits'+k+'></div></details>'
+ }
+ el5('out').innerHTML=out
+ for(let [k,h] of Object.entries(found)){
+ let box=el5('hits'+k),i=0
+ function more(){let j=Math.min(h.length,i+6);for(;i<j;i++)box.insertAdjacentHTML('beforeend',card5(k,h[i]))
+ if(i<h.length){let b=document.createElement('button');b.textContent='繼續顯示';b.onclick=()=>{b.remove();more()};box.append(b)}}
+ more()
+ }
+}
+function init5(){
+ el5('').innerHTML='<strong>平行經段檢索</strong>　<small>梵本第十、十七品選段 · '+units5.length+' 個定位點</small><form id=sp5form><input type=search id=sp5q aria-label="經句" placeholder="貼入梵語經句或輸入題詞"><button type=submit>檢索對讀</button></form><div class=p5row>'+['khānayet','pariharati','pañcāśattamaḥ','śūnyatā'].map(x=>'<button>'+x+'</button>').join('')+'</div><select id=sp5sel aria-label="選擇經段"><option value="">按經段瀏覽</option>'+units5.map(u=>'<option value="'+u.id+'">'+u.id+'　'+u.t+'</option>').join('')+'</select><small>忽略羅馬字大小寫、附標、空格與標點。綠底為整理後的檢索句與校讀提示。白底保留文本原貌，行首尾可能含鄰段。德格兩種字體同源，詞典僅供旁證。</small>'+(plates5.length?'':'<details><summary>載入本機 TXT · 開啟全文檢索及並排對讀</summary>可多選 WT、吉爾吉特、戶田、德格藏文及轉寫、辛嶋詞典。與本站定位底檔完全相同時才綁定行號。其他 UTF-8 文本可獨立檢索。檔案只留在本頁記憶體，重新整理即清除。<br><input type=file multiple accept=".txt,.text" id=sp5files></details>')+'<small id=sp5stat></small><div id=sp5out></div>'
+ const run=()=>{el5('sel').value='';search5()}
+ el5('form').onsubmit=e=>{e.preventDefault();run()}
+ el5('').querySelectorAll('.p5row button').forEach(b=>b.onclick=()=>{el5('q').value=b.textContent;run()})
+ el5('sel').onchange=e=>{el5('q').value='';search5(e.target.value)}
+ const status=()=>el5('stat').textContent='已載入 '+Object.keys(raw5).length+' 份本機文本'
+ if(el5('files'))el5('files').onchange=async e=>{
+ for(let f of e.target.files){
+ try{let buf=await f.arrayBuffer(),h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),v=>v.toString(16).padStart(2,'0')).join(''),k=hash5[h]||'local'+h,lines=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(buf).split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/)
+ if(!sources5[k])sources5[k]=safe5(f.name)+'（未綁定）'
+ raw5[k]=lines;delete idx5[k]}catch{el5('stat').textContent='讀取失敗，請確認 UTF-8 格式。';return}}
+ status();search5(el5('sel').value)}
+ if(Object.keys(raw5).length)status()
+ el5('sel').value='10.17';search5('10.17')
+}
+
+
 const [tree,main,side,results,search,theme,tip]=['tree','main','side','results','search','theme','tip'].map(id=>document.getElementById(id))
 const data=`法師|dharmabhāṇaka|流通者|誰能成為說法的人？|〈法師品〉把受持此經的在家者和出家者一同列入討論。若先將「法師」理解成寺院中的職銜，便很難解釋這個並列。|從〈序品〉回看，妙光也以法師的身分出現。把兩處放在一起讀，可以追問一位聽聞者如何在佛滅後繼續傳述所聞。|10|受持 經卷 說法 妙光
 妙光|Varaprabha|流通者|誰記住了日月燈明佛的教說？|〈序品〉回憶過去佛說法的場景。妙光聽受教法，並在佛滅後繼續教化。故事把傳法的難題放在釋尊開始宣說此經以前。|在第 77 偈中，先辨認指向前文的「這一切」，再讀句末的「法師」。這樣便能看出稱謂和記持行為的關係。|1|法師 受持
@@ -143,7 +243,7 @@ document.getElementById('counts').textContent='找到 '+list.length+' 筆　／�
 document.getElementById('papers').innerHTML=list.map(card).join('')||'<p>目前沒有符合條件的書目。可改選全部地區或其他年份。</p>'}
 function literature(e){let a=refs.filter(r=>r[5][0]==e.i+1&&r[7]=='日本').sort((a,b)=>b[2]-a[2]);return '<h2>先行研究選讀</h2><a class="cloudlink" href="'+axisUrl4(e)+'">本論研究關係圖 · 全部地區 '+refs.filter(r=>topics4(r).includes(e.i+1)).length+' 筆 ↗</a>'+a.slice(0,2).map(card).join('')+'<a href="#studies-'+e.id+'">本論日本研究 · '+refs.filter(r=>r[5].includes(String(e.i+1))&&r[7]=='日本').length+' 筆 →</a>'}
 
-const msPage=`<small>梵漢索引　／　校讀資料</small><h1>原典與寫本</h1><p>先確認寫本略號、葉面行次或刊本頁行，再核對轉寫。刊本與個別寫本的差異可能是異讀，請回查底本影像後再決定是否改字。</p><div class="panel"><h4>西康友　／　中央學術研究所</h4><a href="https://www.cari-saddharmapundarika.com/sp-1" target="_blank" rel="noopener">梵文法華經寫本略號表 ↗</a><p>核對抄本略號，記錄所用版本。Kern–Nanjio（KN）是校訂本。</p><a href="https://www.cari-saddharmapundarika.com/philosophica" target="_blank" rel="noopener">《大乘佛典思想叢書》目錄 ↗</a><p>第 6、8、9、11、13 號為 KN 羅馬字本與補充腳注，第 12 號專論第 24 章。第 1–3 號可查喀什寫本與 KN 的詞彙、逆引及偈頌詩腳索引。</p></div><a href="${gre}" target="_blank" rel="noopener">Vaidya 刊本 · GRETIL 梵文全文 ↗</a>
+const msPage=`<small>梵漢索引　／　校讀資料</small><h1>原典與寫本</h1><div id="sp5"></div><p>先確認寫本略號、葉面行次或刊本頁行，再核對轉寫。刊本與個別寫本的差異可能是異讀，請回查底本影像後再決定是否改字。</p><div class="panel"><h4>西康友　／　中央學術研究所</h4><a href="https://www.cari-saddharmapundarika.com/sp-1" target="_blank" rel="noopener">梵文法華經寫本略號表 ↗</a><p>核對抄本略號，記錄所用版本。Kern–Nanjio（KN）是校訂本。</p><a href="https://www.cari-saddharmapundarika.com/philosophica" target="_blank" rel="noopener">《大乘佛典思想叢書》目錄 ↗</a><p>第 6、8、9、11、13 號為 KN 羅馬字本與補充腳注，第 12 號專論第 24 章。第 1–3 號可查喀什寫本與 KN 的詞彙、逆引及偈頌詩腳索引。</p></div><a href="${gre}" target="_blank" rel="noopener">Vaidya 刊本 · GRETIL 梵文全文 ↗</a>
 <h2>TXT 逐行對讀</h2><p>兩欄各選一份 UTF-8 純文字檔，或貼入行次對齊的片段。只在此頁記憶體處理，離開前請下載校讀記錄。左欄保留原讀，右欄放參照文字。</p>
 <div class="pair">${['OCR 原讀','參照本'].map((name,i)=>'<div><label>'+name+'<input type="file" accept=".txt,text/plain" onchange="readTextFile(this,'+i+')"></label><input id="sig'+i+'" placeholder="略號、頁行或葉碼" aria-label="'+name+'出處"><textarea spellcheck="false" id="raw'+i+'" aria-label="'+name+'" placeholder="貼入'+name+'"></textarea></div>').join('')}</div><div class="toolbar"><button class="chip" onclick="review(false)">列出異同</button><button class="chip" onclick="review(true)">下載校讀記錄 TXT</button></div><p>按相同行號比對，保留長短音、鼻音、標點和空格。僅合併 Unicode 等價字形。遇到增行或缺行時，請先調整對應段落。只顯示前 100 處差異，下載包括全部差異。</p><div id="msout" aria-live="polite"></div>`
 async function readTextFile(input,i){let file=input.files[0];if(!file)return;let raw=document.getElementById('raw'+i),sig=document.getElementById('sig'+i),out=document.getElementById('msout');try{let text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(input.files[0]!==file)return;raw.value=text;sig.value=file.name;out.textContent='已讀入 '+file.name}catch{raw.value=sig.value='';out.textContent='無法讀入，請確認檔案為 UTF-8 純文字。'}}
@@ -248,7 +348,7 @@ function refresh4(save=true){
 function render(){let id=location.hash.slice(1)||'home',x=get(id)||get('法師');let bib=id=='overseas'||id=='studies'||id.startsWith('studies-'),axisEntry=essays.find(e=>'studies-'+e.id==id);let active=essays.find(e=>e.id==id);let cross=/^cross(?:-[0-7])?$/.test(id);let atlas=id==='lineage'||id.startsWith('lineage?'),peer=/^lineage-[0-7]$/.test(id);document.title=atlas?'站在巨人的肩上 · 法華流通論':cross?'跨地區研究雲圖 · 法華流通論':peer?'日本八家選讀 · 法華流通論':id=='manuscripts'?'原典與寫本 · 法華流通論':bib?'先行研究 · 法華流通論':active?active.n+' · 梵語《法華經》流通論':(get(id)?x.n+' · ':'')+'梵語《法華經》流通論'
 tree.className='';tree.innerHTML='<div class="essaynav"><a href="#home" class="'+(id=='home'?'on':'')+'">全書導讀</a>'+essays.map(e=>go(e,'<em>'+e.no+'</em>'+e.n,e==active?'on':'')).join('')+'</div><hr><a href="#lineage">研究關係圖</a> <a href="#studies">先行研究</a>　<a href="#index">梵漢索引</a>'+cats.map(c=>'<details '+(get(id)&&x.c==c?'open':'')+'><summary>'+c+'</summary>'+data.filter(y=>y.c==c).map(y=>link(y.n,'',y.id==id?'on':'')).join('')+'</details>').join('')+'<hr><a href="#index">全部條目 ↗</a><br><a href="#manuscripts">原典與寫本</a>'
 main.innerHTML=atlas?atlas4():cross?crossPage(Number(id.split('-')[1])||0):peer?lineage(Number(id.split('-')[1])||0):id=='manuscripts'?msPage:bib?libraryPage(axisEntry):active?chapter(active):id=='index'?'<h1>梵漢條目索引</h1><p>每則條目下列有相關各論，可從同一段經文進入不同問題。</p>'+data.map((x,i)=>row(x,i)+'<div style="font-size:13px;margin:0 0 15px 34px">'+essays.filter(e=>e.r.includes(x.n)).map(e=>go(e)).join(' · ')+'</div>').join(''):id=='books'?'<h1>文獻與凡例</h1><a href="#studies">查看先行研究索引 →</a><hr>'+bibIntro+'<h2>梵文底本</h2><p>P. L. Vaidya 編，<i>Saddharmapuṇḍarīkasūtra</i>，Darbhanga，1960。採用 <a href="'+gre+'">GRETIL 電子本 ↗</a> 品次與偈號。梵文短引下的中文為本站試譯。各條目共用的對讀片段用來定位討論場景。</p><h2>漢譯對讀</h2><p>姚秦鳩摩羅什譯，<a href="'+cb+'001">《妙法蓮華經》↗</a>，《大正藏》第 9 冊，第 262 號。漢譯連結按卷提供。</p><h2>研究書目</h2><p>白景皓，《『法華経』流通分の研究》，風詠社，2025 年 9 月。<br>ISBN 978-4-434-36391-7　<a href="'+ndl+'">日本國立國會圖書館 ↗</a></p><hr><h2>新著預覽與既刊研究</h2>上述日文專著為既刊研究。本網站的八論呈現新著構想，篇名和次序仍可能調整。各條目是梵漢導讀。「法華一乘場」「願顯」等詞屬於研究提案。站內圖譜顯示條目之間的閱讀關係，無法據此推定經典的傳播史。':id=='graph'?'<h1>概念關係圖</h1><a href="#lineage">切換至研究關係圖 ↗</a><p>選取下方條目更換中心，點圖中的詞進入正文。連線表示條目之間的連結。</p><div id="canvas" style="max-width:450px;margin:auto">'+graph(x)+'</div>'+data.map(y=>'<button class="chip" onclick="document.getElementById(\'canvas\').innerHTML=graph(get(\''+y.id+'\'))">'+y.n+'</button>').join(''):get(id)?entry(x)+related(x):home()
-if(atlas)init4(id);if(bib){let region3={'studies-mainland':'中國大陸','studies-taiwan':'臺灣','studies-korea':'韓國','studies-west':'歐美'}[id];if(region3)document.getElementById('area').value=region3;if(id=='studies-third')document.getElementById('area').value='third';if(id=='studies-second')document.getElementById('area').value='second';if(id=='studies-round')document.getElementById('area').value='round';if(id=='overseas')document.getElementById('area').value='world';refreshBib();}side.innerHTML=cross?'<div class="panel"><h4>第三輪 · 對讀</h4><a href="#studies-third">新收 22 篇 ↗</a><br><a href="#overseas">海外合輯 ↗</a><br><a href="#lineage-0">日本八家選讀 ↗</a><hr><a href="#structure">流通結構論 ↗</a><br><a href="#generation">流通生成論 ↗</a></div>':peer?'<div class="panel"><h4>研究雲圖</h4>從共讀的經句走向八論。<hr><a href="#studies-third">第三輪 22 篇 →</a>　<a href="#studies-second">第二輪 24 篇 →</a>　<a href="#studies-round">首輪文獻 ↗</a><br><a href="#graph">概念關係圖 ↗</a></div>':bib?'<div class="panel">'+bibIntro+'<hr><h4>收錄說明</h4><p>以此目錄為研究史參考，前兩輪共 46 篇逐條附目錄書頁，其餘依期刊及出版資料選錄。第三輪可循篇名查原文、摘要或書誌。年份篩選依出版年。卷期頁碼依所據書目。</p></div>':(id=='home'||active?'<div class="panel"><h4>新著研讀　／　'+(active?'延伸閱讀':'從一幕讀三論')+'</h4>'+(active?'<strong>'+active.s+'</strong><p>'+active.r.map(n=>link(n)).join('　')+'</p><a href="#index">全部梵漢條目 ↗</a>':'<strong>肩負經卷</strong><p>'+go(essays[1],'顯現論')+'　肩上負著什麼？<br>'+go(essays[3],'結構論')+'　誰與誰相遇？<br>'+go(essays[6],'價值論')+'　人為何合掌？</p>'+link('經卷','讀經卷條目 ↗'))+'</div>':id=='graph'?'':'<div class="panel"><a href="#graph" style="float:right">展開 ↗</a><h4>概念關係圖</h4>'+graph(x)+'</div>')+'<div><h4>原典與既刊研究</h4><a href="#manuscripts">寫本略號與 TXT 對讀 →</a><hr><a href="'+gre+'">梵文原典 · GRETIL ↗</a><p>Vaidya 刊本，1960 年</p><hr><a href="'+cb+'001">妙法蓮華經 · CBETA ↗</a><p>鳩摩羅什譯　T 262</p><hr><a href="#books">白景皓《『法華経』流通分の研究》</a><p>風詠社，2025 年</p></div>'
+if(id=="manuscripts")init5();if(atlas)init4(id);if(bib){let region3={'studies-mainland':'中國大陸','studies-taiwan':'臺灣','studies-korea':'韓國','studies-west':'歐美'}[id];if(region3)document.getElementById('area').value=region3;if(id=='studies-third')document.getElementById('area').value='third';if(id=='studies-second')document.getElementById('area').value='second';if(id=='studies-round')document.getElementById('area').value='round';if(id=='overseas')document.getElementById('area').value='world';refreshBib();}side.innerHTML=cross?'<div class="panel"><h4>第三輪 · 對讀</h4><a href="#studies-third">新收 22 篇 ↗</a><br><a href="#overseas">海外合輯 ↗</a><br><a href="#lineage-0">日本八家選讀 ↗</a><hr><a href="#structure">流通結構論 ↗</a><br><a href="#generation">流通生成論 ↗</a></div>':peer?'<div class="panel"><h4>研究雲圖</h4>從共讀的經句走向八論。<hr><a href="#studies-third">第三輪 22 篇 →</a>　<a href="#studies-second">第二輪 24 篇 →</a>　<a href="#studies-round">首輪文獻 ↗</a><br><a href="#graph">概念關係圖 ↗</a></div>':bib?'<div class="panel">'+bibIntro+'<hr><h4>收錄說明</h4><p>以此目錄為研究史參考，前兩輪共 46 篇逐條附目錄書頁，其餘依期刊及出版資料選錄。第三輪可循篇名查原文、摘要或書誌。年份篩選依出版年。卷期頁碼依所據書目。</p></div>':(id=='home'||active?'<div class="panel"><h4>新著研讀　／　'+(active?'延伸閱讀':'從一幕讀三論')+'</h4>'+(active?'<strong>'+active.s+'</strong><p>'+active.r.map(n=>link(n)).join('　')+'</p><a href="#index">全部梵漢條目 ↗</a>':'<strong>肩負經卷</strong><p>'+go(essays[1],'顯現論')+'　肩上負著什麼？<br>'+go(essays[3],'結構論')+'　誰與誰相遇？<br>'+go(essays[6],'價值論')+'　人為何合掌？</p>'+link('經卷','讀經卷條目 ↗'))+'</div>':id=='graph'?'':'<div class="panel"><a href="#graph" style="float:right">展開 ↗</a><h4>概念關係圖</h4>'+graph(x)+'</div>')+'<div><h4>原典與既刊研究</h4><a href="#manuscripts">寫本略號與 TXT 對讀 →</a><hr><a href="'+gre+'">梵文原典 · GRETIL ↗</a><p>Vaidya 刊本，1960 年</p><hr><a href="'+cb+'001">妙法蓮華經 · CBETA ↗</a><p>鳩摩羅什譯　T 262</p><hr><a href="#books">白景皓《『法華経』流通分の研究》</a><p>風詠社，2025 年</p></div>'
 search.value='';results.innerHTML='';tree.hidden=false;tip.hidden=true;scrollTo(0,0)}
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 search.oninput=()=>{let q=norm(search.value.trim());tree.hidden=!!q;results.innerHTML=q?[...essays,...data].filter(x=>norm([x.n,x.s,x.q,x.a,x.b,x.f].join(' ')).includes(q)).map(x=>x.no?go(x,x.no+' '+x.n):link(x.n,x.n+'<br><small>'+x.s+'</small>')).join('')||'未找到，請試試其他詞。':''}
