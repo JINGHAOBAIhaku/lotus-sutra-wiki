@@ -150,6 +150,23 @@ body.dark #sp5 :is(.p5ink,.p5box) small{color:#786144}
 .book15,.book15 small{display:block}
 .book15{padding:8px 0;border-top:1px solid var(--line);line-height:1.55}
 @media(max-width:650px){.words15 button{font-size:calc(var(--fs)*.8)}.words15{gap:6px 9px}.viz15 .modes15 button{font-size:13px}}
+.history16{--ink16:#203d3b;--jade16:#256862;min-width:0;border-block:1px solid var(--line);margin:26px 0;padding:20px 0}
+.dark .history16{--ink16:#e0e7db;--jade16:#40837a}
+.history16 small,.history16 details{font:14px/1.7 system-ui;color:var(--m)}
+.history16 h2,.history16 h3{margin:6px 0;font-family:Georgia,'Songti TC',serif}
+.history16 h3{font-size:20px}
+.history16 p{margin:8px 0 14px;line-height:1.8}
+.bar16,.more16{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;justify-content:space-between;font-size:14px;margin:10px 0}
+.history16 select,.history16 button{font:inherit;padding:6px 10px;max-width:100%;color:inherit;background:var(--b);border:1px solid var(--line);border-radius:5px}
+.history16 a,.history16 button:hover{color:var(--a)}
+#map16{max-width:100%;overflow-x:auto;margin:8px 0}
+#map16 svg{width:100%;min-width:652px;display:block}
+#map16 g[role=button],.history16 summary{cursor:pointer}
+#map16 g[role=button]:hover rect,#map16 g[role=button]:focus-visible rect{fill:var(--a);opacity:.13}
+#focus16{background:var(--p);border-left:3px solid var(--a);padding:15px 18px;overflow-wrap:anywhere}
+#focus16 .links15{max-height:209px}
+.future16{padding:18px 0 4px}
+.future16 a{font-weight:650}
 </style>
 <header><a href="#home"><b class="seal">華</b>法華流通論</a><a href="#index">梵漢索引</a><a href="#manuscripts">原典與寫本</a><a href="#graph">思想脈絡</a><a href="#lineage">研究關係圖</a> <a href="#studies">先行研究</a><a href="#books">文獻</a><button id="theme" aria-label="切換明暗">◐</button></header>
 <section><nav><button class="mobile" onclick="tree.classList.toggle('open')">目錄 ☰</button><input id="search" type="search" placeholder="⌕  搜尋八論、梵語   /" aria-label="搜尋條目"><div id="results"></div><div id="tree"></div></nav><article id="main"></article><aside id="side"></aside></section><div hidden id="tip"></div>
@@ -491,7 +508,71 @@ value|流通價值論|救濟與詛咒、光與影|傳得越遠，就越能帶來
 purpose|流通目的論|成佛與流通的存續|如果眾生皆已成佛，流通還會繼續嗎？|梵本末品描寫釋尊把無上正等覺交付菩薩。讀到這裡，可以先停在「交付」一詞上。從交付者看，是一場說法將要結束。從受囑者看，向他人傳述的責任才剛開始。|若只從個人求覺的歷程看，成佛可以是終點。若從佛向眾生說法的關係看，覺者又是他人聞法的起點。將兩個視角放在一起，才會出現流通是否有終點的問題。|「一切眾生皆已成佛」是本論用來檢驗理論邊界的假設。此時還能如何理解付囑、說法與自流通？|付囑 說法 法門`.split('\n').map((l,i)=>{let [id,n,s,q,a,b,f,r]=l.split('|');return {id,n,s,q,a,b,f,r:r.split(' '),i,no:'0'+(i+1)}})
 const go=(e,t=e.n,cls='')=>'<a class="'+cls+'" href="#'+e.id+'">'+t+'</a>'
 const spread='<div class="spread">'+essays.map(e=>go(e,'<em class="num">'+e.no+'</em><strong>'+e.n+'</strong><span>'+e.q+'</span>')).join('')+'</div>'
-const home=()=>'<div class="hero">'+lotus+'<small>白景皓　／　新著預覽</small><h1>梵語《法華經》流通論<span>法華一乘場與流通拓撲學</span></h1><i>Saddharmapuṇḍarīkasūtra</i></div><h2>一部經，如何在佛滅之後繼續流傳？</h2><p>一個人把經寫成書，荷在肩上。沿途的人向他合掌。'+link('法師品','〈法師品〉')+'說，他肩負的是如來。一段可以聽聞的教法，如何成為一本可以攜帶的書？又如何改變行人與陌生人之間的關係？</p><p>從梵文《法華經》出發，這部書追問流通如何改變傳法的人、承載教法的事物，以及下一次相遇的條件。八論從法如何在場談起，最後回到一個假設：若眾生皆已成佛，流通是否還會繼續？</p><a class="cloudlink" href="#lineage">站在巨人的肩上　／　八論研究關係圖 ↗</a><a href="#cross">第三輪 · 從敦煌寫卷到第五十人 ↗</a><br><a href="#studies-second">第二輪選讀 · 書寫、受持與付囑 24 篇 →</a><h4>八大理論支柱　／　選讀各論</h4>'+spread+'<hr><h2>先行研究</h2><p>從日本學界的論文出發，按八論查找相關書目，也可對讀海外合輯。</p><div class="intro13"><div><a href="#studies">日本研究 · '+n4('日本')+' 筆 →</a><p>從梵漢對讀到日蓮教學，追索法華研究的發展。</p></div><div><a href="#overseas">海外合輯 · '+(refs.length-n4('日本'))+' 筆 →</a><p>比較各地的譯本、圖像與信仰實踐。</p></div></div><hr><a href="#index">查閱梵漢條目與相關各論 →</a><br><a href="#manuscripts">原典與寫本 · 提婆達多品與見寶塔品前分 →</a>'
+const paths16=[
+ ['提婆達多品','品的形成','1mz0q48 s39niv 1bp3dhm q2nyrb 1r6j2m3','一個故事如何成為一品？','從「變成男子」的菩薩觀到品的成立，研究的單位由一句經文擴大到整段故事。將龍女傳說與品末題記並讀，還可追問各本如何安排讀者先後讀到的內容。','manuscripts/11.END','對讀兩處品界','structure','結構論'],
+ ['龍女成佛','身分與時間','1mz0q48 q2nyrb 1r6j2m3','獻珠之快，能否說明成佛之速？','早期的問題是龍女以何種身分成佛。2020 年再讀獻珠譬喻，焦點移到時間。把獻珠、納受與示現分開看，便能追問經文究竟在哪兩件事之間作比較。','manuscripts/DV22','對讀龍女獻珠','purpose','目的論'],
+ ['法師','傳法之人','fpvrzt 1hy1jhh 1hg1uzc 1d0194b 30xji2','誰願意在此說法？','從〈法師品〉的原形、高原鑿水喻與毀呰法師，讀到「願生」與「不親近」之戒，研究牽涉法師如何成為說法者，以及他與聽眾之間的距離。','manuscripts/11.15','對讀「誰能」之問','subject','主體論'],
+ ['流通與供養','流通分','1xxy5aq 1d0194b 178bpys book','供養經卷時，人在向誰致敬？','2019 年以供養切入流通分的思想背景，2020 年討論願生的法師並完成博士論文。2025 年同題專著出版。這條線把傳法的人與人們對經卷的行動放在一起考察。','manuscripts/10.P','對讀肩負經卷','mechanism','機制論'],
+ ['經卷與聽聞','媒介與受持','19nwfqo 1ywa4br','一本經卷與一聲偈頌如何傳法？','2022 年的兩篇研究可以對讀。一篇討論「如來全身」與經卷，另一篇考察聽聞一偈與小善成佛。可攜帶的書本與轉瞬即逝的聲音，分別如何讓人接觸佛法？','manuscripts/DV13','對讀聞品功德','appearance','顯現論'],
+ ['多寶與佛身','如來在場','19nwfqo 1hw13va 1srk7vl 71giqr 5lr87c','佛已入滅，何以仍能現身作證？','從經卷中的「如來全身」，到塔中多寶的身體、故事的成立與梵語佛身稱謂，問題轉向佛如何在說法現場出現。這也為新著討論「在場」提供了一組材料。','manuscripts/11.11','對讀塔中佛身','being','存在論']
+]
+function records16(){
+ let map=new Map(refs.filter(ownWork).map(r=>[key4(r),base15(r)]))
+ map.set('book',extra15().find(w=>w.y===2025&&w.t.includes('流通分の研究')))
+ return paths16.map(p=>p[2].split(' ').map(k=>map.get(k)).filter(Boolean).sort((a,b)=>a.y-b.y))
+}
+function figure16(pick=-1,year=0,print=false){
+ let sets=records16(),all=[...new Set(sets.flat())],lo=Math.min(...all.map(w=>w.y)),hi=Math.max(...all.map(w=>w.y))
+ let ink=print?'#203d3b':'var(--ink16)',sub=print?'#496c69':'var(--m)',line=print?'#d6dbd0':'var(--line)',rust=print?'#a14b32':'var(--a)',paper=print?'#faf9f3':'var(--b)',jade=print?'#17635c':'var(--jade16)'
+ let x=y=>190+(y-lo)*540/(hi-lo||1),y=i=>87+i*51
+ let tx=(x,y,t,size=16,c=ink,anchor='start',w=400)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+w+'">'+t+'</text>'
+ let path=(d,c,width=1,dash='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'" fill="none" stroke-dasharray="'+dash+'"/>'
+ let body=tx(10,35,'研究主題',16,sub)
+ for(let t=lo;t<=hi;t++){
+  body+=tx(x(t),35,t,15,t===year?rust:sub,'middle',t===year?700:400)+path('M'+x(t)+' 51V365',line,1,'2 4')
+ }
+ sets.forEach((ws,i)=>{
+  const dates=[...new Set(ws.map(w=>w.y))],color=(pick===i||print&&i===3)?rust:jade,cy=y(i)
+  const open=(yr,l)=>print?'<g>':'<g role="button" tabindex="0" aria-label="'+l+'" onclick="choose16('+i+','+yr+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();choose16('+i+','+yr+')}">'
+  body+=path('M8 '+(cy-26)+'H756',line)
+  body+=open(0,paths16[i][0]+'全部成果')+'<rect x="3" y="'+(cy-24)+'" width="165" height="48" fill="transparent"/>'+tx(10,cy+6,paths16[i][0],18,pick===i?rust:ink,'start',600)+tx(156,cy+5,ws.length+'筆',14,sub,'end')+'</g>'
+  body+=path('M'+x(dates[0])+' '+cy+'H'+x(dates.at(-1)),color,1.8,'4 4')
+  for(let t of dates){
+   let n=ws.filter(w=>w.y===t).length,X=x(t),label=t+' 年 · '+paths16[i][0]+' · '+n+' 筆'
+   body+=open(t,label)+'<title>'+label+'</title><rect x="'+(X-22)+'" y="'+(cy-22)+'" width="44" height="44" fill="transparent"/>'
+   if(t===year&&pick===i)body+='<circle cx="'+X+'" cy="'+cy+'" r="21" fill="none" stroke="'+rust+'"/>'
+   body+='<circle cx="'+X+'" cy="'+cy+'" r="'+(10+n*2)+'" fill="'+color+'"/>'+tx(X,cy+5,n,15,'#fff','middle',600)+'</g>'
+  }
+ })
+ body+=path('M8 367H756',line)+tx(10,391,'圓點內為當年作品數，虛線連接同題作品。共選 '+all.length+' 筆，一作可跨題。',15,sub)
+ if(print)body=body.replace(/<rect [^>]*fill="transparent"\/>/g,'')
+ let end=''
+ if(print){
+  end=tx(28,43,'研究關鍵詞的歷時變化',27,ink,'start',700)+tx(28,72,'白景皓　／　梵語《法華經》流通論　·　新著預覽',16,sub)
+  end+=path('M28 505H775',line)+tx(28,544,'新著構想　／　法華一乘場與流通拓撲學',21,rust,'start',600)+tx(28,580,'從龍女成佛到法師與經卷，追問佛滅以後，人們如何因一部經而相遇。',17,ink)+tx(28,610,'說法改為書寫、聽者成為傳法者之時，哪些關係仍被保留？',17,ink)+tx(28,657,'依本站收錄之論著與學位論文選編，按出版或授位年排列。主題為回顧性歸納。',14,sub)+tx(28,683,'jinghaobaihaku.github.io/lotus-sutra-wiki/#home/keywords',14,sub)
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(print?'0 0 802 711':'0 0 765 407')+'" font-family="system-ui, sans-serif" aria-label="研究關鍵詞的歷時變化，'+lo+' 至 '+hi+' 年">'+(print?'<rect width="802" height="711" fill="'+paper+'"/>':'')+end+'<g transform="translate('+(print?'18 88':'0 0')+')">'+body+'</g></svg>'
+}
+function focus16(i,t){
+ let ws=records16()[i].filter(w=>!t||w.y===t),p=paths16[i]
+ return '<small>'+p[0]+'　／　'+(t?t+' 年':'全部年份')+' · '+ws.length+' 筆</small><h3>'+p[3]+'</h3><p>'+p[4]+'</p><div class="links15">'+ws.map(book15).join('')+'</div><div class="more16"><a href="#'+p[5]+'">'+p[6]+' ↗</a><a href="#'+p[7]+'">讀新著・'+p[8]+' ↗</a>'+(t?'<button onclick="choose16('+i+',0)">同題全部年份</button>':'')+'</div>'
+}
+function choose16(i,t){
+ let target=ctl4('map16'),active=document.activeElement,keyboard=active?.matches?.(':focus-visible'),left=target.scrollLeft
+ target.innerHTML=figure16(i,t);target.scrollLeft=left
+ ctl4('topic16').value=i;ctl4('focus16').innerHTML=focus16(i,t)
+ if(keyboard&&target.contains?.(active)===false&&active?.tagName!=='SELECT')target.querySelector('[onclick="choose16('+i+','+t+')"]')?.focus({preventScroll:true})
+ if(!keyboard)ctl4('focus16').scrollIntoView?.({block:'nearest'})
+}
+function download16(){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([figure16(-1,0,true)],{type:'image/svg+xml;charset=utf-8'}))
+ a.href=url;a.download='Bai-Lotus-Research.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function history16(){
+ return '<div class="history16" id="history16"><small>白景皓　／　新著導讀</small><h2>研究關鍵詞的歷時變化</h2><p>2019 年，供養已進入流通分的討論。翌年，龍女獻珠又把問題帶回成佛所需的時間。沿著兩條線索讀下去，誰能成佛，與誰能使人聞法，如何連在一起？</p><div class="bar16"><select id="topic16" aria-label="選擇研究主題" onchange="choose16(+this.value,0)">'+paths16.map((p,i)=>'<option value="'+i+'">'+p[0]+' · '+p[1]+'</option>').join('')+'</select><button onclick="download16()">下載圖表 SVG ↓</button></div><small>點年份圓點看當年論著，點左側主題看歷年成果。窄螢幕可左右捲動。</small><div id="map16">'+figure16(0)+'</div><div id="focus16" aria-live="polite">'+focus16(0,0)+'</div><div class="future16"><small>新著構想</small><h3>從法華一乘場到流通拓撲學</h3><p>聽眾散去，一人把所聞寫成經卷。另一天，一位陌生人因這卷經而接觸佛法。兩人沒有同坐一處，能否說他們仍在同一個說法之場？</p><p><a href="#being">法華一乘場 ↗</a>　追問佛滅後，教法如何在人與人之間顯現。</p><p><a href="#structure">流通拓撲學 ↗</a>　當聲音變成文字、受持者成為傳法者，哪些關係仍被保留，又有哪些新的傳法路徑出現？</p></div><details><summary>選題與計年方式</summary>依本站白景皓的研究成果，選錄與新著問題直接相關的論文、學位論文與專著。各列按研究問題回顧歸類，並非篇名詞頻。虛線只連接同題年份，空白表示本圖該年未選錄。2020 年博士論文與 2025 年同題專著分列。下方兩項為新著構想，未計入歷年成果。</details><div class="more16"><a href="#index">查原典詞頻 ↗</a><a href="#lineage?time=1">與其他研究者比較 ↗</a><a href="#graph">思想脈絡圖 ↗</a></div></div>'
+}
+
+const home=()=>'<div class="hero">'+lotus+'<small>白景皓　／　新著預覽</small><h1>梵語《法華經》流通論<span>法華一乘場與流通拓撲學</span></h1><i>Saddharmapuṇḍarīkasūtra</i></div><h2>一部經，如何在佛滅之後繼續流傳？</h2><p>一個人把經寫成書，荷在肩上。沿途的人向他合掌。'+link('法師品','〈法師品〉')+'說，他肩負的是如來。一段可以聽聞的教法，如何成為一本可以攜帶的書？又如何改變行人與陌生人之間的關係？</p><p>從梵文《法華經》出發，這部書追問流通如何改變傳法的人、承載教法的事物，以及下一次相遇的條件。八論從法如何在場談起，最後回到一個假設：若眾生皆已成佛，流通是否還會繼續？</p>'+history16()+'<a class="cloudlink" href="#lineage">站在巨人的肩上　／　八論研究關係圖 ↗</a><a href="#cross">第三輪 · 從敦煌寫卷到第五十人 ↗</a><br><a href="#studies-second">第二輪選讀 · 書寫、受持與付囑 24 篇 →</a><h4>八大理論支柱　／　選讀各論</h4>'+spread+'<hr><h2>先行研究</h2><p>從日本學界的論文出發，按八論查找相關書目，也可對讀海外合輯。</p><div class="intro13"><div><a href="#studies">日本研究 · '+n4('日本')+' 筆 →</a><p>從梵漢對讀到日蓮教學，追索法華研究的發展。</p></div><div><a href="#overseas">海外合輯 · '+(refs.length-n4('日本'))+' 筆 →</a><p>比較各地的譯本、圖像與信仰實踐。</p></div></div><hr><a href="#index">查閱梵漢條目與相關各論 →</a><br><a href="#manuscripts">原典與寫本 · 提婆達多品與見寶塔品前分 →</a>'
 function chapter(e){let prev=essays[e.i-1],next=essays[e.i+1];return '<div class="essay"><div class="eyebrow"><a href="#home">新著預覽</a>　／　'+e.no+'　·　08</div><h1>'+e.n+'</h1><small>'+e.s+'</small><hr><a href="'+axisUrl4(e)+'">查看本論的研究關係圖 ↗</a><div class="lead">'+e.q+'</div><p>'+e.a+'</p><h2>研究視角</h2><p>'+e.b+'</p><blockquote><h4>待探討的問題</h4>'+e.f+'</blockquote><h4>循梵漢條目對讀</h4>'+e.r.map(n=>link(n,'','chip')).join('')+literature(e)+'<hr><div class="next">'+(prev?go(prev,'← '+prev.n):'<a href="#home">← 全書導讀</a>')+(next?go(next,next.n+' →'):'<a href="#home">回到八論 →</a>')+'</div></div>'}
 function related(x){return '<div class="related"><h4>本條目涉及的理論</h4>'+essays.filter(e=>e.r.includes(x.n)).map(e=>go(e,e.no+'　'+e.n+'　↗')).join('')+'</div>'}
 
@@ -733,7 +814,7 @@ function cloud15(mode='kn',pick=-1){
  let text='<div class="viz15" id="cloud15"><small>詞頻　／　'+(bib?'書目題名':'提婆達多品')+'</small><h2>關鍵詞頻雲</h2><div class="modes15">'+Object.entries(words15).map(([k,v])=>'<button aria-pressed="'+(k===mode)+'" onclick="swap15(\''+k+'\')">'+v+'</button>').join('')+'</div><p>'+size+(bib?' 筆題名 · 僅計漢字詞，外文題名未譯補。':' 個修論經段 · 僅計所選正文，不含注釋。')+'依預選詞表，長詞優先。字越大，出現次數越多。點詞查看出處。</p><div class="words15">'+list.map(({d,i})=>'<button style="--fs:'+Math.round(14+Math.sqrt(d.count/top)*(d.word.length>11?19:28))+'px" aria-pressed="'+(i===pick)+'" onclick="swap15(\''+mode+'\','+(i===pick?-1:i)+')">'+d.word+'<sup>'+d.count+'</sup></button>').join('')+'</div>'
  let h=hits[pick]
  if(h)text+='<div class="detail15"><b>'+h.word+'　·　'+h.count+' 次 ／ '+h.map.size+(bib?' 筆':' 段')+'</b><div class="links15">'+[...h.map].map(([x,n])=>bib?book15(x):link6(x.id,x.id+' '+x.t+'（'+n+'）')).join('')+'</div></div>'
- return text+'<details><summary>統計範圍與全部命中詞（'+hits.length+'）</summary><p>依預選詞表從左至右比對，同處優先取最長詞，詞雲顯示前 32 項。'+(sa?'保留梵文附標，忽略大小寫、連字號及校訂括號。按字串比對，含複合詞中的命中，未做詞形還原。':'合併常見異體及簡繁字，忽略標點與空格。')+'如 bodhisattva 不再重計 bodhi，正法華經不再重計法華經。數字只描述本站語料。'+(bib?'書目與成果頁按作品合併，含學位論文，不計口頭發表及課題。':'各本依修論所錄文字分別計算，含原轉錄可能的誤識。')+'</p><div class="modes15">'+hits.map((x,i)=>'<button onclick="swap15(\''+mode+'\','+i+')">'+x.word+' '+x.count+'</button>').join('')+'</div></details><a href="#lineage?time=1">按年份比較研究成果 ↗</a></div>'
+ return text+'<details><summary>統計範圍與全部命中詞（'+hits.length+'）</summary><p>依預選詞表從左至右比對，同處優先取最長詞，詞雲顯示前 32 項。'+(sa?'保留梵文附標，忽略大小寫、連字號及校訂括號。按字串比對，含複合詞中的命中，未做詞形還原。':'合併常見異體及簡繁字，忽略標點與空格。')+'如 bodhisattva 不再重計 bodhi，正法華經不再重計法華經。數字只描述本站語料。'+(bib?'書目與成果頁按作品合併，含學位論文，不計口頭發表及課題。':'各本依修論所錄文字分別計算，含原轉錄可能的誤識。')+'</p><div class="modes15">'+hits.map((x,i)=>'<button onclick="swap15(\''+mode+'\','+i+')">'+x.word+' '+x.count+'</button>').join('')+'</div></details><a href="#lineage?time=1">按年份比較研究成果 ↗</a>　<a href="#home/keywords">研究關鍵詞的歷時變化 ↗</a></div>'
 }
 function swap15(m,i=-1){ctl4('cloud15').outerHTML=cloud15(m,i);if(i>=0)document.querySelector('#cloud15 .detail15')?.scrollIntoView({block:'nearest'})}
 let source15=[],peer15='',span15='mine',year15=0,more15=false
@@ -784,7 +865,7 @@ function line15(){
 }
 
 function atlas4(){
-return '<div class="atlas"><small>白景皓　／　梵語《法華經》流通論</small><h1>站在巨人的肩上</h1><p>按期刊或出版社的出版地分欄，學位論文按授予機構所在地歸類。作者國籍不參與統計。<br><a class="chip" href="#lineage?type=白景皓著作">白景皓著作 · '+refs.filter(ownWork).length+' 筆 ↗</a>　<a class="chip" href="#lineage?unit=fifth">第五輪 · '+fifth12.length+' 筆 ↗</a>　<a class="chip" href="#lineage">全部出版地 ↗</a>　<a class="chip" href="#lineage?time=1">出版年表 ↓</a></p><div class="a4bar"><input id="query4" type="search" placeholder="查作者、篇名或關鍵詞" aria-label="搜尋關係圖" oninput="filter4()"><select id="kind4" aria-label="關係類別" onchange="filter4()">'+['全部關係','白景皓著作','正文討論','參考文獻','本人研究延伸','本人論文','專題對讀','主題對讀'].map((v,i)=>'<option value="'+(i?v:'')+'">'+v+'</option>').join('')+'</select><button onclick="reset4()">重設</button></div>'+scope7()+'<div id="heat4"></div><div class="viz15" id="years15"></div><details class="notes4"><summary id="authorCount4">按作者瀏覽</summary><div id="author4"></div></details><div id="path4" aria-live="polite"></div><details class="notes4"><summary>如何判讀這些關係？</summary>正文討論與本人研究延伸附有白文頁碼。原典對讀是本站編選的相關段落，僅標有「正文討論」等明確依據的關係可用於追溯引用。參考文獻只表示列入書目。專題對讀有編寫的比較說明。主題對讀依八論標籤並讀，尚未確認引用。新著的追問均為研究構想。卷期按書目著錄，圖中按出版地或學位授予機構分區。各列標籤可重疊。</details><div class="a4links"><a href="#graph">思想脈絡圖 ↗</a><a href="#lineage-0">日本八家選讀 ↗</a><a href="#cross">跨地區八組選讀 ↗</a><a href="#studies">先行研究書目 ↗</a></div></div>'
+return '<div class="atlas"><small>白景皓　／　梵語《法華經》流通論</small><h1>站在巨人的肩上</h1><p>按期刊或出版社的出版地分欄，學位論文按授予機構所在地歸類。作者國籍不參與統計。<br><a class="chip" href="#lineage?type=白景皓著作">白景皓著作 · '+refs.filter(ownWork).length+' 筆 ↗</a>　<a class="chip" href="#lineage?unit=fifth">第五輪 · '+fifth12.length+' 筆 ↗</a>　<a class="chip" href="#lineage">全部出版地 ↗</a>　<a class="chip" href="#lineage?time=1">出版年表 ↓</a>　<a class="chip" href="#home/keywords">白景皓研究歷程 ↗</a></p><div class="a4bar"><input id="query4" type="search" placeholder="查作者、篇名或關鍵詞" aria-label="搜尋關係圖" oninput="filter4()"><select id="kind4" aria-label="關係類別" onchange="filter4()">'+['全部關係','白景皓著作','正文討論','參考文獻','本人研究延伸','本人論文','專題對讀','主題對讀'].map((v,i)=>'<option value="'+(i?v:'')+'">'+v+'</option>').join('')+'</select><button onclick="reset4()">重設</button></div>'+scope7()+'<div id="heat4"></div><div class="viz15" id="years15"></div><details class="notes4"><summary id="authorCount4">按作者瀏覽</summary><div id="author4"></div></details><div id="path4" aria-live="polite"></div><details class="notes4"><summary>如何判讀這些關係？</summary>正文討論與本人研究延伸附有白文頁碼。原典對讀是本站編選的相關段落，僅標有「正文討論」等明確依據的關係可用於追溯引用。參考文獻只表示列入書目。專題對讀有編寫的比較說明。主題對讀依八論標籤並讀，尚未確認引用。新著的追問均為研究構想。卷期按書目著錄，圖中按出版地或學位授予機構分區。各列標籤可重疊。</details><div class="a4links"><a href="#graph">思想脈絡圖 ↗</a><a href="#lineage-0">日本八家選讀 ↗</a><a href="#cross">跨地區八組選讀 ↗</a><a href="#studies">先行研究書目 ↗</a></div></div>'
 }
 let state4={}
 const ctl4=id=>document.getElementById(id)
@@ -847,7 +928,7 @@ function render(){let [,ga,ia]=location.hash.split('/'),g10=/^[0-4]$/.test(ga)?+
 tree.className='';tree.innerHTML='<div class="essaynav"><a href="#home" class="'+(id=='home'?'on':'')+'">全書導讀</a>'+essays.map(e=>go(e,'<em>'+e.no+'</em>'+e.n,e==active?'on':'')).join('')+'</div><hr><a href="#lineage">研究關係圖</a> <a href="#studies">先行研究</a>　<a href="#index">梵漢索引</a>'+cats.map(c=>'<details '+(get(id)&&x.c==c?'open':'')+'><summary>'+c+'</summary>'+data.filter(y=>y.c==c).map(y=>link(y.n,'',y.id==id?'on':'')).join('')+'</details>').join('')+'<hr><a href="#index">全部條目 ↗</a><br><a href="#manuscripts">原典與寫本</a>'
 main.innerHTML=atlas?atlas4():cross?crossPage(Number(id.split('-')[1])||0):peer?lineage(Number(id.split('-')[1])||0):id=='manuscripts'?msPage:bib?libraryPage(axisEntry):active?chapter(active):id=='index'?'<h1>梵漢條目索引</h1>'+cloud15()+'<h2>梵漢條目</h2><p>每則條目下列有相關各論，可從同一段經文進入不同問題。</p>'+data.map((x,i)=>row(x,i)+'<div style="font-size:13px;margin:0 0 15px 34px">'+essays.filter(e=>e.r.includes(x.n)).map(e=>go(e)).join(' · ')+'</div>').join(''):id=='books'?'<h1>文獻與凡例</h1><a href="#studies">查看先行研究索引 →</a><hr>'+bibIntro+'<h2>梵文底本</h2><p>P. L. Vaidya 編，<i>Saddharmapuṇḍarīkasūtra</i>，Darbhanga，1960。採用 <a href="'+gre+'">GRETIL 電子本 ↗</a> 品次與偈號。梵文短引下的中文為本站試譯。各條目共用的對讀片段用來定位討論場景。</p><h2>漢譯對讀</h2><p>姚秦鳩摩羅什譯，<a href="'+cb+'001">《妙法蓮華經》↗</a>，《大正藏》第 9 冊，第 262 號。漢譯連結按卷提供。</p><h2>研究書目</h2><p>白景皓，《『法華経』流通分の研究》，風詠社，2025 年 9 月。<br>ISBN 978-4-434-36391-7　<a href="'+ndl+'">日本國立國會圖書館 ↗</a></p><hr><h2>新著預覽與既刊研究</h2>上述日文專著為既刊研究。本網站的八論呈現新著構想，篇名和次序仍可能調整。各條目是梵漢導讀。「法華一乘場」「願顯」等詞屬於研究提案。思想脈絡圖按研究訓練、正文討論與書目線索區分學術關係。':id=='graph'?rootsPage10(g10,i10):get(id)?entry(x)+related(x):home()
 if(id=="manuscripts")init5();if(atlas)init4(id);if(bib){let region3={'studies-mainland':'中國大陸','studies-taiwan':'臺灣','studies-korea':'韓國','studies-west':'歐美'}[id];if(region3)document.getElementById('area').value=region3;if(id=='studies-fifth')document.getElementById('area').value='fifth';if(id=='studies-fourth')document.getElementById('area').value='fourth';if(id=='studies-third')document.getElementById('area').value='third';if(id=='studies-second')document.getElementById('area').value='second';if(id=='studies-round')document.getElementById('area').value='round';if(id=='overseas')document.getElementById('area').value='world';refreshBib();}side.innerHTML=cross?'<div class="panel"><h4>第三輪 · 對讀</h4><a href="#studies-third">新收 22 篇 ↗</a><br><a href="#overseas">海外合輯 ↗</a><br><a href="#lineage-0">日本八家選讀 ↗</a><hr><a href="#structure">流通結構論 ↗</a><br><a href="#generation">流通生成論 ↗</a></div>':peer?'<div class="panel"><h4>研究雲圖</h4>從共讀的經句走向八論。<hr><a href="#studies-third">第三輪 22 篇 →</a>　<a href="#studies-second">第二輪 24 篇 →</a>　<a href="#studies-round">首輪文獻 ↗</a><br><a href="#graph">思想脈絡圖 ↗</a></div>':bib?'<div class="panel">'+bibIntro+'<hr><h4>收錄說明</h4><p>以此目錄為研究史參考，前兩輪共 46 篇逐條附目錄書頁，其餘依期刊及出版資料選錄。第三輪可循篇名查原文、摘要或書誌。年份篩選依出版年。卷期頁碼依所據書目。</p></div>':(id=='home'||active?'<div class="panel"><h4>新著研讀　／　'+(active?'延伸閱讀':'從一幕讀三論')+'</h4>'+(active?'<strong>'+active.s+'</strong><p>'+active.r.map(n=>link(n)).join('　')+'</p><a href="#index">全部梵漢條目 ↗</a>':'<strong>肩負經卷</strong><p>'+go(essays[1],'顯現論')+'　肩上負著什麼？<br>'+go(essays[3],'結構論')+'　誰與誰相遇？<br>'+go(essays[6],'價值論')+'　人為何合掌？</p>'+link('經卷','讀經卷條目 ↗'))+'</div>':id=='graph'?'':'<div class="panel"><h4>延伸閱讀</h4><a href="#graph">白景皓的思想脈絡 ↗</a><br><a href="#lineage">按八論查先行研究 ↗</a></div>')+'<div><h4>原典與既刊研究</h4><a href="#manuscripts">提婆達多品與寫本對讀 →</a><hr><a href="'+gre+'">梵文原典 · GRETIL ↗</a><p>Vaidya 刊本，1960 年</p><hr><a href="'+cb+'001">妙法蓮華經 · CBETA ↗</a><p>鳩摩羅什譯　T 262</p><hr><a href="#books">白景皓《『法華経』流通分の研究》</a><p>風詠社，2025 年</p></div>'
-search.value='';results.innerHTML='';tree.hidden=false;tip.hidden=true;if(id==='graph'&&ia&&typeof document.querySelector==='function'){const m=document.querySelector('.root10 .map10');if(m)m.scrollIntoView({block:'start'})}else if(!id.startsWith('lineage?time=1'))scrollTo(0,0);if(id==='manuscripts'&&/^#manuscripts\/(DV|11\.)/.test(location.hash)&&typeof document.querySelector==='function')document.querySelector('#sp5 .full8')?.scrollIntoView({block:'start'})}
+search.value='';results.innerHTML='';tree.hidden=false;tip.hidden=true;if(id==='graph'&&ia&&typeof document.querySelector==='function'){const m=document.querySelector('.root10 .map10');if(m)m.scrollIntoView({block:'start'})}else if(id==='home'&&ga==='keywords')ctl4('history16')?.scrollIntoView?.({block:'start'});else if(!id.startsWith('lineage?time=1'))scrollTo(0,0);if(id==='manuscripts'&&/^#manuscripts\/(DV|11\.)/.test(location.hash)&&typeof document.querySelector==='function')document.querySelector('#sp5 .full8')?.scrollIntoView({block:'start'})}
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 search.oninput=()=>{let q=norm(search.value.trim());tree.hidden=!!q;results.innerHTML=q?[...essays,...data].filter(x=>norm([x.n,x.s,x.q,x.a,x.b,x.f].join(' ')).includes(q)).map(x=>x.no?go(x,x.no+' '+x.n):link(x.n,x.n+'<br><small>'+x.s+'</small>')).join('')||'未找到，請試試其他詞。':''}
 document.onkeydown=e=>{if(e.key=='/'&&!['TEXTAREA','INPUT'].includes(e.target.tagName)){e.preventDefault();search.focus()}if(e.key=='Escape'){search.value='';search.oninput();search.blur()}}
