@@ -403,7 +403,10 @@ section:has(.annual24) aside{display:none}
 .book27{display:grid;grid-template-columns:minmax(220px,.9fr) 1.3fr;gap:18px;align-items:start;margin:22px 0;padding:21px 0;border-top:1px solid var(--line)}
 .book27 h2{margin:4px 0;line-height:1.55}.book27 span[lang]{font-size:14px}
 .toc27{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:6px 16px}
-.toc27 a{font-size:15px;line-height:1.65;border-bottom:1px solid var(--line);padding:6px 0}
+.toc27 a{font-size:15px;line-height:1.65;border-bottom:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.capnum27{display:inline-block;color:var(--a);font-variant-numeric:tabular-nums;margin-inline-end:.25em}
+.toc27.major27,.toc27.minor27{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))}
+.subtoc27 summary{letter-spacing:0;margin-top:12px}
 .tools27{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;background:var(--b);padding:10px 0;margin:9px 0 0;border-block:1px solid var(--line);font-size:14px}
 .tools27 :is(select,button){font:inherit;color:inherit;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--b);padding:6px 9px;cursor:pointer;line-height:1.4}
 .tools27 :is(button:enabled:hover,select:hover),.tools27 #mode27{background:var(--p)}
@@ -1280,7 +1283,7 @@ const to17=(where,txt)=>'<a href="'+route27('17')+'/'+where+'">'+safe5(txt)+'</a
 const links17=()=>'<div class="ways17" translate="no">'+
  [[1,'彌勒問'],[6,'展轉至第五十'],[8,'大施主喻'],[22,'往聽與勸聞'],[31,'重頌'],['fifty','傳次表'],['notes','譯讀校記']].map(p=>to17(...p)).join('')+'</div>'
 function front17(c){
- return '<div class="meta27"><span translate="no">梵本第十七品　·　24 科　·　47 段　·　問偈一首　·　重頌十六首</span>'+
+ return '<div class="meta27"><span translate="no">梵本第十七品　·　4 大科／24 細目　·　47 段　·　問偈一首　·　重頌十六首</span>'+
  '<a href="rejoicing-17.pdf" target="_blank" rel="noopener">PDF ↗</a></div>'+
  '<div class="note27 info17" translate="no"><i lang="sa-Latn">Anumodanāpuṇyanirdeśaparivartaḥ</i>　《正法華經》勸助品第十七　／　《妙法蓮華經》隨喜功德品第十八<br>'+
  '圓吉（白景皓）〈'+c.source+'〉，2019 年 7 月 29 日初譯。原稿對讀保留底稿用字及偈號。</div>'+
@@ -1312,7 +1315,7 @@ function back17(c){
  '<p class="note27">本表從佛滅後的說法法師起算。互動圖從離席的聽者起算。</p>'+
  '<div class="ways17"><a href="#cross/fifty">第五十人互動圖 ↗</a><a href="#manuscripts/17.A">原典與寫本 · 17.A</a><a href="#manuscripts/17.B">原典與寫本 · 17.B</a></div></div>'+
  '<div class="add17" id="notes17" translate="no"><h2>譯讀校記</h2>'+
- c.notes.map(([h,t])=>'<h3>'+to17(c.starts[Number(h.slice(0,2))],h+' ↗')+'</h3><p>'+safe5(t)+'</p>').join('')+'</div>'
+ c.notes.map(([h,t])=>'<h3>'+to17(c.starts[Number(h.slice(0,2))],noteTitle27('17',h)+' ↗')+'</h3><p>'+safe5(noteText27('17',t))+'</p>').join('')+'</div>'
 }
 function focus17(start,el,bar){
  const src=/^source-([1-9]\d?)$/.exec(start)
@@ -1345,15 +1348,10 @@ function chapterOrder(){
  }).join('')
  return '<details class="ord26"><summary>《添品妙法蓮華經》二十七品目次</summary><div translate="no"><p>'+chapterCaption+'</p><ol>'+list+'</ol></div></details>'
 }
-function chapterGuide(k,c){
- const secs=c.rows.map((r,i)=>r.part?readLink(k,i+1,r.part):'').join('')
- const etc=k==='26'?readLink(k,c.starts[4],'四法入手 · 母邑')+readLink(k,c.starts[12],'陀羅尼句')+readLink(k,c.starts[31],'補譯起點'):readLink(k,c.starts[5],'肩荷如來')+readLink(k,c.starts[21],'說法三事')
- return '<div class="toc27 primary26" translate="no">'+secs+etc+readLink(k,'notes','譯讀校記')+'</div>'
-}
 function startAdditional(k,c){
  const p=k==='26'
- const intro=p?'梵本第二十六品　·　37 科　·　57 段':'梵本第十品　·　33 科　·　79 段　·　35 偈'
- const account=p?'<i lang="sa-Latn">Samantabhadrotsāhanaparivartaḥ</i>　《添品妙法蓮華經》第二十六品　／　羅什譯第二十八品<br>第 01–30 科對讀圓吉（白景皓）原稿梵文及現代漢譯。自原稿 2.9.2.8 起，第 31–37 科據所附梵文補譯。第 12 科陀羅尼列漢字音寫、梵文及梵音假名。':'<i lang="sa-Latn">Dharmabhāṇakaparivartaḥ</i>　《添品妙法蓮華經》及羅什譯同列第十品。<br>據白景皓博士論文附論〈法師品〉所錄梵文與日譯，參校其現代漢譯節文。科次對應梵藏漢對讀 PhB-01 至 PhB-33。'
+ const intro=p?'梵本第二十六品　·　5 大科／37 細目　·　57 段':'梵本第十品　·　4 大科／33 細目　·　79 段　·　35 偈'
+ const account=p?'<i lang="sa-Latn">Samantabhadrotsāhanaparivartaḥ</i>　《添品妙法蓮華經》第二十六品　／　羅什譯第二十八品<br>'+secNumbers27(k,'01')+' 至 '+secNumbers27(k,'30')+' 對讀圓吉（白景皓）原稿梵文及現代漢譯。自原稿 2.9.2.8 起，'+secNumbers27(k,'31')+' 至 '+secNumbers27(k,'37')+' 據所附梵文補譯。'+secNumbers27(k,'12')+' 陀羅尼列漢字音寫、梵文及梵音假名。':'<i lang="sa-Latn">Dharmabhāṇakaparivartaḥ</i>　《添品妙法蓮華經》及羅什譯同列第十品。<br>據白景皓博士論文附論〈法師品〉所錄梵文與日譯，參校其現代漢譯節文。科次對應梵藏漢對讀 PhB-01 至 PhB-33。'
  const quick=(p?[[4,'四法入手'],[8,'忘失還誦'],[12,'陀羅尼句'],[14,'法門流行'],[29,'以衣覆佛'],[31,'補譯起點']]:[[1,'會中授記'],[5,'肩荷如來'],[15,'衣覆摩頂'],[18,'高原穿井'],[21,'說法三事']]).map(([n,t])=>readLink(k,c.starts[n],t)).join('')
  return '<div class="meta27"><span translate="no">'+intro+'</span><a translate="no" href="'+c.pdf+'" target="_blank" rel="noopener">PDF ↗</a></div>'+
  '<div class="note27 info17" translate="no">'+account+'</div><div class="ways17">'+quick+readLink(k,'notes','譯讀校記')+'</div>'+
@@ -1361,7 +1359,7 @@ function startAdditional(k,c){
 }
 function connectAdditional(k,r){
  const c=edition27[k], links=[]
- if(r.related)links.push(readLink(k,c.starts[r.related],'對讀 '+String(r.related).padStart(2,'0')+'　'+c.rows[c.starts[r.related]-1].h[0][1].slice(3)))
+ if(r.related)links.push(readLink(k,c.starts[r.related],'對讀 '+splitCaps27[k].bySec[r.related]+'　'+c.rows[c.starts[r.related]-1].h[0][1].slice(3)))
  if(r.forward)links.push(readLink(k,'source-'+r.forward,'梵漢對讀 ↓'))
  if(k==='10'&&r.h.length){
   const id='PhB-'+String(r.sec).padStart(2,'0')
@@ -1378,7 +1376,7 @@ function endAdditional(k,c){
  if(k==='26'){
   text+='<dl class="lex26">'+c.terms.map(([n,sk,t,gloss])=>'<div><dt>'+readLink(k,c.starts[n],t)+'</dt><dd><i lang="sa-Latn">'+sk+'</i>　'+gloss+'</dd></div>').join('')+'</dl>'
  }
- text+=c.notes.map(([h,t],i)=>'<h3 id="readNote26-'+(i+1)+'">'+readLink(k,c.starts[Number(h.slice(0,2))],h+' ↗')+'</h3><p>'+safe5(t)+'</p>').join('')
+ text+=c.notes.map(([h,t],i)=>'<h3 id="readNote26-'+(i+1)+'">'+readLink(k,c.starts[Number(h.slice(0,2))],noteTitle27(k,h)+' ↗')+'</h3><p>'+safe5(noteText27(k,t))+'</p>').join('')
  if(c.sources)text+='<h3>原稿及參校資料</h3>'+c.sources.map(t=>'<p>'+safe5(t)+'</p>').join('')
  return text+'</div>'
 }
@@ -1398,6 +1396,49 @@ function sourceToggle26(root,el){
 
 const label27='法華經擬古譯與讀誦', route27=k=>'#readings/'+k
 const keys27=Object.keys(edition27), chapter27=k=>keys27.includes(k)?edition27[k]:null
+// 科判只改顯示，不更動經文、偈號、段號、校記索引或既有深層連結。
+const roman27=n=>{
+ let out=''
+ for(const [v,t] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){
+  while(n>=v){out+=t;n-=v}
+ }
+ return out
+}
+const mainCaps27={
+ '10':{1:'會中與滅後授記、傳經與供養（長行）',20:'持經、供養與毀譽的果報（重頌）',35:'經卷起塔、親近菩提與說法之儀（長行）',59:'近佛智、忍辱說法與如來護念（重頌）'},
+ '11':{1:'釋尊求法本生與提婆達多授記',16:'智積與文殊問答',24:'龍女獻珠與示現成佛'},
+ '17':{1:'彌勒問福與展轉相傳',8:'以大施主校量隨喜之福（長行）',22:'往聽、分座與勸聞之福（長行）',31:'聞法隨喜與勸人聽法（重頌）'},
+ '24':{1:'無盡意問觀自在名號',2:'佛答稱名、禮敬與救難',31:'無盡意問遊化與方便',32:'佛答現身說法與施無畏',50:'無盡意奉瓔珞與觀自在分供二佛',57:'總結觀自在於娑婆的示現',58:'佛以偈頌宣說觀自在救難',77:'無盡意偈讚觀自在與阿彌陀',92:'持地菩薩結讚'},
+ '26':{1:'東來請法與四法入手',10:'護念說法師與四眾',25:'法門流行與書持之益',37:'佛讚普賢與持名之德',46:'持經者之行與聽眾得益'}
+}
+const extraCaps27={'11':{32:[3,'智積與舍利弗默然','']}}
+const splitCaps27=Object.fromEntries(keys27.map(k=>{
+ const counts=[],bySec={}
+ const rows=edition27[k].rows.map((r,i)=>{
+  const main=mainCaps27[k]?.[i+1], nested=!!r.part||extraReading(k)||k==='17'
+  const labels=r.h.map(([level,title,kana])=>{
+   const clean=title.replace(/^(?:[甲乙丙丁戊己庚辛壬癸][一二三四五六七八九十百]+|[0-9]+|[IVXLCDM]+(?:\.[IVXLCDM]+)*\.?)[\s　]+/u,'')
+   return [nested?level+1:level,level===2&&!nested&&main?main:clean,kana]
+  })
+  if(nested&&main)labels.unshift([2,main,''])
+  if(extraCaps27[k]?.[i+1])labels.push(extraCaps27[k][i+1])
+  return labels.map(([level,title,kana])=>{
+   const depth=level-2
+   counts[depth]=(counts[depth]||0)+1
+   counts.length=depth+1
+   const num=counts.map(roman27).join('.')
+   if(level===3&&nested&&r.h.length){
+    const oldSec=r.sec??Number(r.h[0][1].match(/^\d+/)?.[0])
+    if(oldSec)bySec[oldSec]=num
+   }
+   return {level,num,title,kana}
+  })
+ })
+ return [k,{rows,bySec}]
+}))
+const secNumbers27=(k,s)=>s.replace(/\d+/g,n=>splitCaps27[k].bySec[+n]||n)
+const noteTitle27=(k,h)=>h.replace(/^[\d、–]+(?=　)/u,n=>secNumbers27(k,n))
+const noteText27=(k,t)=>t.replace(/第 ([\d、–]+) 科/gu,(_,n)=>secNumbers27(k,n)+' 科')
 const short27=k=>edition27[k].short
 const modes27={triple:'三欄對讀',cnon:'漢文與音讀',both:'漢文與書き下し',cn:'只讀漢文',on:'只讀音讀',ja:'只讀書き下し'}
 const style27={mode:'triple',size:19}
@@ -1407,24 +1448,29 @@ function strip27(){
  return '<div class="strip27"><a href="#readings"><strong>'+label27+'</strong><small>漢文擬古譯、音讀、書き下し</small></a><div>'+keys27.map(k=>link27(k)).join('')+'</div></div>'
 }
 function caps27(k){
- return edition27[k].rows.flatMap((r,i)=>r.h.filter(h=>h[0]===2).map(h=>[i+1,h[1]]))
+ return splitCaps27[k].rows.flatMap((hs,i)=>hs.map(h=>({...h,n:i+1})))
+}
+function tocCard27(k){
+ const hs=caps27(k)
+ const toc=(list,cls)=>'<div class="toc27 '+cls+'" translate="no">'+list.map(h=>readLink(k,h.n,h.num+'　'+h.title)).join('')+'</div>'
+ return toc(hs.filter(h=>h.level===2),'major27')+'<details class="subtoc27" translate="no"><summary>展開細目</summary>'+toc(hs.filter(h=>h.level>2),'minor27')+'</details>'
 }
 function title27(k){
  return '<span translate="no">'+edition27[k].title+'</span>'
 }
 function intro27(){
  return '<a class="path27" href="#manuscripts">← 原典與寫本</a><div class="head27"><small translate="no">『妙法白蓮經』｜梵本擬古譯</small><h1>'+label27+'</h1><div translate="no">弟子圓吉（白景皓）</div></div>'+
- '<p>選擇品題可從頭讀起，也可從科判直接進入經文。漢文、書き下し文與假名音讀可並排對照或分別閱讀。</p>'+
+ '<p>選擇品題可從頭讀起，也可依羅馬數字科判（I、I.I、I.I.I）直接進入經文。§ 段號與原有連結不變。漢文、書き下し文與假名音讀可並排對照或分別閱讀。</p>'+
  '<p class="note27">依《添品妙法蓮華經》次第排列。第十一品後分收錄提婆達多與龍女的故事。</p>'+chapterOrder()+
  keys27.map(k=>{
   const c=chapter27(k)
   return '<div class="book27"><div><small translate="no">'+(k==='11'?'第十一品 · 後分':k==='24'?'觀世音菩薩普門品':short27(k))+'　·　§ 01–'+c.n+'</small><h2><a href="'+route27(k)+'">'+title27(k)+' →</a></h2><span translate="no" lang="ja">'+c.kana+'</span>'+(k==='17'?'<div class="ways17">'+to17(6,'展轉至第五十 →')+to17('fifty','傳次表 →')+'</div>':'')+'</div>'+
-    (extraReading(k)?chapterGuide(k,c):'<div class="toc27" translate="no">'+caps27(k).map(([n,h])=>'<a href="'+route27(k)+'/'+n+'">'+h+'</a>').join('')+'</div>')+'</div>'
+    '<div>'+tocCard27(k)+'<div class="ways17" translate="no">'+(extraReading(k)||k==='17'?readLink(k,'notes','譯讀校記'):'')+'</div></div>'+'</div>'
  }).join('')+'<p class="note27">書き下し文與音讀均為試案。切換網站語言時，譯文、讀音與科判保留原文。</p>'
 }
 function tools27(k){
  const modes=Object.entries(modes27).map(([code,s])=>'<option value="'+code+'"'+(code===style27.mode?' selected':'')+'>'+s+'</option>').join('')
- const toc=caps27(k).map(([n,h])=>'<option translate="no" value="'+n+'">'+h+'</option>').join('')
+ const toc=caps27(k).map(({n,level,num,title})=>'<option translate="no" value="'+n+'">'+('　'.repeat(level-2))+num+'　'+safe5(title)+'</option>').join('')
  return '<div class="tools27" id="tools27"><div class="row27"><select aria-label="閱讀方式" id="mode27">'+modes+'</select>'+
   '<select id="toc27" aria-label="科判目次"><option value="">科判目次</option>'+toc+'</select>'+
   '<button id="less27" aria-label="縮小字級">A−</button><button id="more27" aria-label="放大字級">A＋</button><button id="print27">列印</button>'+'<button type="button" aria-pressed="false" id="quiet17">淨讀</button>'+'</div>'+
@@ -1433,9 +1479,9 @@ function tools27(k){
 }
 function line27(k,r,i){
  const n=i+1,number=String(n).padStart(2,'0')
- const titles=r.h.map(([level,title,kana])=>'<h'+level+'>'+safe5(title)+(kana?rub27(kana):'')+'</h'+level+'>').join('')
+ const titles=splitCaps27[k].rows[i].map(({level,num,title,kana})=>'<h'+level+'><span class="capnum27">'+num+'</span> '+safe5(title)+(kana?rub27(kana):'')+'</h'+level+'>').join('')
  const headings=r.spell?['陀羅尼・漢字音寫','梵文（IAST）','梵音（仮名）']:['漢文・擬古訳','書き下し文（試案）','音読（読経用・試案）']
- return '<div class="unit27" id="line27-'+n+'">'+(r.part?'<div class="part17">'+r.part+'</div>':'')+titles+(k==='17'?see17(r,n):extraReading(k)?connectAdditional(k,r):'')+
+ return '<div class="unit27" id="line27-'+n+'">'+titles+(k==='17'?see17(r,n):extraReading(k)?connectAdditional(k,r):'')+
   '<div class="ref27"><a href="'+route27(k)+'/'+n+'">§ '+number+'</a>'+safe5(r.v)+'</div>'+
   '<div class="parallel27">'+r.t.map((t,j)=>'<div class="col27 col27-'+j+'" lang="'+(j?'ja':'zh-Hant')+'"><div class="label27" lang="ja">'+headings[j]+'</div><div class="text27"'+(r.spell&&j===1?' lang="sa-Latn"':'')+'>'+safe5(t)+'</div></div>').join('')+'</div>'+raw17(r.src,n)+'</div>'
 }
@@ -1511,7 +1557,7 @@ function setup27(k,start){
  let inSource=new Set()
  const visible={triple:[0,1,2],cnon:[0,2],both:[0,1],cn:[0],on:[2],ja:[1]}
  const textKeys=c.rows.map(r=>r.t.map(key27))
- const headingKeys=c.rows.map(r=>key27([r.part||'',r.v,...r.h.flatMap(a=>a.slice(1))].join(' ')))
+ const headingKeys=c.rows.map((r,i)=>key27([r.part||'',r.v,...r.h.flatMap(a=>a.slice(1)),...splitCaps27[k].rows[i].map(h=>h.num+' '+h.title)].join(' ')))
  function report(){
   count.textContent=q.value?(index<0?String(found.length):(index+1)+' / '+found.length):''
   next.disabled=prev.disabled=!found.length
